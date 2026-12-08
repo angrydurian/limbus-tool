@@ -6954,6 +6954,26 @@
    "icon": "g090.png"
   },
   {
+   "name": "평등",
+   "tier": "Ⅲ",
+   "keyword": "관통",
+   "price": 255,
+   "source": "한정",
+   "related": "집단: 마침표 사무소",
+   "first": "꿈결의 거울 (거울 던전 5)",
+   "upgrade": false,
+   "effects": {
+    "base": [
+     "적의 관통 내성이 1.5 이하인 경우, 관통 내성 +0.3"
+    ],
+    "plus": [],
+    "plus2": []
+   },
+   "pack": [
+    "탄환이 찍은 마침표"
+   ]
+  },
+  {
    "name": "포장용 끈",
    "tier": "Ⅲ",
    "price": 249,
