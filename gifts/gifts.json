@@ -2165,7 +2165,8 @@
     "4호선 - 제 3구간",
     "4호선 - 제 4구간"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g388.png"
   },
   {
    "name": "덕목 - 용(勇)",
@@ -9699,7 +9700,8 @@
     "4호선 - 제 3구간",
     "4호선 - 제 4구간"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g389.png"
   },
   {
    "name": "욕망 조각",
