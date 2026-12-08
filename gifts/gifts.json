@@ -6597,6 +6597,27 @@
    "icon": "g360.png"
   },
   {
+   "name": "잿빛 별자리의 가호",
+   "tier": "Ⅲ",
+   "price": 261,
+   "source": "한정",
+   "related": "환상체: 절망의 기사",
+   "first": "영생의 거울 (거울 던전 6)",
+   "upgrade": false,
+   "effects": {
+    "base": [
+     "[편성 1번 인격 전용 효과]",
+     "스테이지 시작 시 가호 얻음"
+    ],
+    "plus": [],
+    "plus2": []
+   },
+   "pack": [
+    "증오와 절망"
+   ],
+   "keyword": null
+  },
+  {
    "name": "점화 장갑",
    "tier": "Ⅲ",
    "keyword": "화상",
