@@ -8284,7 +8284,8 @@
    "pack": [
     "한 봄 밤의 꿈 2"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g376.png"
   },
   {
    "name": "낡은 도포",
@@ -8801,7 +8802,8 @@
    "price_note": "익스트림",
    "pack": [
     "핏물진 비린내"
-   ]
+   ],
+   "icon": "g374.png"
   },
   {
    "name": "보급형 K사 앰플",
@@ -8824,7 +8826,8 @@
    "pack": [
     "코드 퍼플"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g375.png"
   },
   {
    "name": "복주머니",
@@ -10142,7 +10145,8 @@
    "price_note": "익스트림",
    "pack": [
     "즉결처형의 시간"
-   ]
+   ],
+   "icon": "g373.png"
   },
   {
    "name": "진혼",
@@ -10621,7 +10625,8 @@
    "price_note": "익스트림",
    "pack": [
     "페어리테일"
-   ]
+   ],
+   "icon": "g377.png"
   },
   {
    "name": "해진 삿갓",
