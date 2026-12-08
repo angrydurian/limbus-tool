@@ -33,6 +33,7 @@ for src,name in zip(args[::2],args[1::2]):
     l,t,r,b=0,0,cw-1,ch-1
     while t<b and edge([(x,t) for x in range(l,r+1)]):t+=1
     while b>t and edge([(x,b) for x in range(l,r+1)]):b-=1
+    l=next((k for k in range(3) if edge([(k,y) for y in range(t,b+1)])),0)  # 맨 왼쪽 얇은 어두운 줄 뒤에 흰 여백이 있으면 그 줄도 뺌
     while l<r and edge([(l,y) for y in range(t,b+1)]):l+=1
     while r>l and edge([(r,y) for y in range(t,b+1)]):r-=1
     crop=crop.crop((l,t,r+1,b+1))
