@@ -75,7 +75,7 @@ def parse(text):
         c=g.get("curse")
         if c and c["type"]=="저주":
             for e in g["effects"]["base"]:
-                if "기프트가 변경" in e:c["condition"]=re.sub(r"\s*해당 E\.G\.O 기프트가 변경됨\.?$","",e).strip()
+                if "기프트가 변경" in e:c["condition"]=re.sub(r"\s*해당 E\.G\.O 기프트가 변경됨\.?(\s*\([^)]*\))?$","",e).strip()
     for g in out:  # 히든 보스 기프트: 시즌이 지나면 공통 코인 위력 줄만 빠진 약화 버전이 됨
         if "히든" in (g.get("price_note") or ""):
             g["hidden"]={"weakened":[e for e in g["effects"]["base"] if not re.search(r"코인 위력 \+\(8\s*/\s*코인 수\)",e)]}
