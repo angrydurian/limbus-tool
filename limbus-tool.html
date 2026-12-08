@@ -2290,6 +2290,9 @@ function bkpPanel(){
   const rb=el("button",{class:"btn ghost",onclick:()=>load("replace")},"바꾸기");
   return el("div",{class:"panel bkp",style:"margin-bottom:14px"},el("h2",{},"백업 코드",el("small",{},"편성·보유를 다른 기기로 옮기기")),
     el("div",{class:"decks"},
+      (typeof cloud!=="undefined"&&cloud.uid)
+        ?el("p",{class:"notice",style:"margin:0"},"claude.ai에 로그인되어 있어서 기기 간 동기화가 켜져 있어요. 같은 계정으로 로그인하면 다른 기기에서도 같은 편성·보유가 보여요. 백업 코드는 예비용이에요.")
+        :el("p",{class:"notice",style:"margin:0"},el("b",{},"기기 간 자동 동기화는 claude.ai에 로그인해야 돼요.")," 로그인하지 않으면 편성·보유가 이 기기의 이 브라우저에만 저장돼요. 다른 기기나 브라우저로 옮길 때는 아래 백업 코드를 쓰세요. (시크릿 창은 닫으면 기록이 지워질 수 있어요)"),
       el("div",{class:"line"},el("button",{class:"btn",onclick:make},"코드 만들기")),out,
       inp,el("div",{class:"line"},el("button",{class:"btn ghost",onclick:()=>load("merge")},"합치기"),rb),
       el("div",{class:"msg",id:"bkpMsg"}),msg,
