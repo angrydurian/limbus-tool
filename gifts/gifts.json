@@ -8777,6 +8777,29 @@
    "icon": "g164.png"
   },
   {
+   "name": "보급형 K사 앰플",
+   "tier": "Ⅳ",
+   "price": 400,
+   "source": "한정",
+   "limit": "익스트림 난이도 한정",
+   "related": "집단: K사",
+   "first": "이름과 거미의 거울 (거울 던전 7)",
+   "upgrade": false,
+   "effects": {
+    "base": [
+     "[편성 순서 1번 인격 전용 효과]",
+     "스테이지 시작시, 비상용 K사 앰플 1 얻음"
+    ],
+    "plus": [],
+    "plus2": []
+   },
+   "price_note": "익스트림",
+   "pack": [
+    "코드 퍼플"
+   ],
+   "keyword": null
+  },
+  {
    "name": "복주머니",
    "tier": "Ⅳ",
    "keyword": "호흡",
