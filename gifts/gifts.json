@@ -1754,7 +1754,8 @@
    "pack": [
     "3호선"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g391.png"
   },
   {
    "name": "경외심",
@@ -9004,7 +9005,8 @@
    },
    "pack": [
     "3호선"
-   ]
+   ],
+   "icon": "g390.png"
   },
   {
    "name": "분홍빛 꽃잎다발",
