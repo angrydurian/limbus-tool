@@ -619,7 +619,8 @@
    "pack": [
     "새벽 뒤 꿰뚫어 오는 쐐기"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g398.png"
   },
   {
    "name": "부서진 리볼버",
@@ -2747,7 +2748,8 @@
    },
    "pack": [
     "새벽 뒤 꿰뚫어 오는 쐐기"
-   ]
+   ],
+   "icon": "g399.png"
   },
   {
    "name": "불 꺼진 촛대",
@@ -5099,7 +5101,8 @@
    "pack": [
     "새벽 뒤 꿰뚫어 오는 쐐기"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g397.png"
   },
   {
    "name": "낙수의 잔",
@@ -5550,7 +5553,8 @@
    "pack": [
     "새벽 뒤 꿰뚫어 오는 쐐기"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g400.png"
   },
   {
    "name": "르누아르 메리 제인",
@@ -9201,7 +9205,8 @@
    "price_note": "선택지전용",
    "pack": [
     "새벽 뒤 꿰뚫어 오는 쐐기"
-   ]
+   ],
+   "icon": "g396.png"
   },
   {
    "name": "상납된 시가",
