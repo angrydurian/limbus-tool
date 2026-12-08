@@ -2672,7 +2672,8 @@
    "pack": [
     "1호선"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g395.png"
   },
   {
    "name": "버틀러식 포박술",
@@ -7984,7 +7985,8 @@
    "pack": [
     "1호선"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g394.png"
   },
   {
    "name": "검은 악보",
