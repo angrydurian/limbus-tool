@@ -15,12 +15,13 @@ jobs:
       github.event.issue.user.login == github.repository_owner &&
       github.event.issue.state == 'open' &&
       (contains(github.event.issue.labels.*.name, '기프트 입력') ||
-       contains(github.event.issue.labels.*.name, '인격·E.G.O 입력'))
+       contains(github.event.issue.labels.*.name, '인격·E.G.O 입력') ||
+       contains(github.event.issue.labels.*.name, '이벤트 입력'))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       NUM: ${{ github.event.issue.number }}
-      KIND: ${{ contains(github.event.issue.labels.*.name, '기프트 입력') && 'gift' || 'db' }}
+      KIND: ${{ contains(github.event.issue.labels.*.name, '기프트 입력') && 'gift' || contains(github.event.issue.labels.*.name, '이벤트 입력') && 'event' || 'db' }}
       BODY: ${{ github.event.issue.body }}
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A gifts data
-          what=$([ "$KIND" = gift ] && echo "기프트" || echo "인격·E.G.O")
+          what=$(case "$KIND" in gift) echo "기프트";; event) echo "이벤트";; *) echo "인격·E.G.O";; esac)
           git commit -q -m "데이터: $what 입력 $(cat "$RUNNER_TEMP/report.md.count")개 (#$NUM)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: 결과 댓글

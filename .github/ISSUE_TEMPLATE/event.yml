@@ -1,0 +1,34 @@
+name: 신규 이벤트
+description: 게임 이벤트를 적으면 data/events.json에 넣고, 다음 버전의 홈 '업데이트 소식'에 나와요.
+title: "[이벤트] "
+labels: ["이벤트 입력"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 이벤트 이름
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: 시작일
+      placeholder: 2026-12-11
+    validations:
+      required: true
+  - type: input
+    id: end
+    attributes:
+      label: 종료일
+      description: (선택) 상시 이벤트면 비워요.
+      placeholder: 2026-12-25
+  - type: input
+    id: link
+    attributes:
+      label: 링크
+      description: (선택) 공식 공지 주소. https:// 로 시작해야 해요.
+  - type: textarea
+    id: note
+    attributes:
+      label: 설명
+      description: (선택) 한두 줄
