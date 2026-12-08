@@ -32,7 +32,7 @@ def sections(body):
     return res
 
 
-LABELS = {"위키 글", "아이콘 캡처", "아이콘 대상 이름", "팩 지정", "JSON", "메모"}
+LABELS = {"위키 글", "아이콘 캡처", "아이콘 대상 이름", "팩 지정", "JSON", "메모", "이벤트 이름", "시작일", "종료일", "링크", "설명"}
 
 
 def run(args):
@@ -250,6 +250,37 @@ def same_as(old, w, n):
     return old is not None and {k: v for k, v in old.items() if k != "id"} == new
 
 
+def event(body, rep):
+    """이슈 양식 '신규 이벤트' → data/events.json (다음 버전 때 release_notes.py가 카드에 넣음)"""
+    import datetime
+    s = sections(body)
+    name, start, end, link, note = (s.get(k, "").strip() for k in ("이벤트 이름", "시작일", "종료일", "링크", "설명"))
+    probs = []
+    if not name: probs.append("이벤트 이름이 비었어요")
+    day = lambda t: datetime.date.fromisoformat(t.replace(".", "-").replace("/", "-"))
+    try: start = day(start).isoformat()
+    except ValueError: probs.append(f"시작일 '{start}'을 날짜로 못 읽었어요. 2026-12-11처럼 적어 주세요")
+    if end:
+        try: end = day(end).isoformat()
+        except ValueError: probs.append(f"종료일 '{end}'을 날짜로 못 읽었어요. 2026-12-25처럼 적어 주세요")
+    if not probs and end and end < start: probs.append("종료일이 시작일보다 빨라요")
+    if link and not link.startswith("https://"): probs.append("링크는 https:// 로 시작해야 해요")
+    if probs: raise Fail("검사에서 걸렸어요:\n" + "\n".join("- " + p for p in probs))
+    p = "data/events.json"
+    try: d = json.load(open(p, encoding="utf8"))
+    except FileNotFoundError: d = {"about": "신규 이벤트. 이슈 양식 '이벤트'로 넣는다. release는 이 이벤트가 들어간 버전", "events": []}
+    x = {"id": "ev-" + base36(int(time.time() * 1000)), "name": name, "start": start, "end": end or None, "link": link or None, "note": note or None, "release": None}
+    same = [e for e in d["events"] if e["name"] == name and e["start"] == start]
+    if same:
+        same[0].update({k: v for k, v in x.items() if k not in ("id", "release")}); what = "수정"
+    else:
+        d["events"].append(x); what = "추가"
+    json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    rep += [f"**이벤트 {what}**: {name} · {start}" + (f" ~ {end}" if end else " ~ (상시)") + (f" · {link}" if link else ""), "",
+            "다음 버전을 올릴 때 홈 '업데이트 소식'에 나와요.", ""]
+    return [name]
+
+
 def base36(n):
     s = ""
     while n: n, r = divmod(n, 36); s = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + s
@@ -260,7 +291,7 @@ if __name__ == "__main__":
     kind, src, dst = sys.argv[1:4]
     body = open(src, encoding="utf8").read(); rep = []
     try:
-        changed = (gift if kind == "gift" else db)(body, rep)
+        changed = {"gift": gift, "db": db, "event": event}[kind](body, rep)
         head = "✅ 반영했어요. main에 커밋합니다." if changed else "☑️ 바뀐 내용이 없어서 커밋하지 않았어요."
         open(dst, "w", encoding="utf8").write(head + "\n\n" + "\n".join(rep) + "\n사이트에는 다음 버전 때 들어가요.\n")
         open(dst + ".count", "w").write(str(len(changed)))
