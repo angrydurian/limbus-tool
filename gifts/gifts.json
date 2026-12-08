@@ -2458,7 +2458,8 @@
    "pack": [
     "2호선"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g393.png"
   },
   {
    "name": "모든 것의 본능",
@@ -8164,7 +8165,8 @@
    "pack": [
     "2호선"
    ],
-   "keyword": null
+   "keyword": null,
+   "icon": "g392.png"
   },
   {
    "name": "굴절 유리관",
