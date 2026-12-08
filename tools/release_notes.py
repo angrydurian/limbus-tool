@@ -19,7 +19,7 @@ def h(x):
 def snapshot():
     snap = {}
     for n in ("identities", "egos"):
-        snap[n] = {x["id"]: h(x) for x in json.load(open(f"data/db/{n}.json", encoding="utf8"))[n]}
+        snap[n] = {x["id"]: h(x) + "|" + f'{x.get("sinner")}|{x.get("name")}' for x in json.load(open(f"data/db/{n}.json", encoding="utf8"))[n]}  # 해시|수감자|이름 (삭제됐을 때 이름 표시용)
     snap["gifts"] = {g["name"]: h(g) for g in json.load(open("gifts/gifts.json", encoding="utf8"))["gifts"]}
     return snap
 
@@ -64,8 +64,8 @@ for n in ("identities", "egos"):
     old, new = base.get(n, {}), now[n]
     pick = lambda i: {"id": i, "sinner": cur[n][i].get("sinner"), "name": cur[n][i].get("name")}
     part = {"added": [pick(i) for i in new if i not in old],
-            "changed": [pick(i) for i in new if i in old and old[i] != new[i]],
-            "removed": [{"id": i} for i in old if i not in new]}
+            "changed": [pick(i) for i in new if i in old and old[i].split("|")[0] != new[i].split("|")[0]],
+            "removed": [dict(zip(("id", "sinner", "name"), [i] + (old[i].split("|", 2)[1:] or [None, None]))) for i in old if i not in new]}
     card[n] = {k: v for k, v in part.items() if v}
 old, new = base.get("gifts", {}), now["gifts"]
 card["gifts"] = {k: v for k, v in {"added": [g for g in new if g not in old],
