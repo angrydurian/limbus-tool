@@ -555,6 +555,26 @@
    "icon": "g186.png"
   },
   {
+   "name": "민무늬 코등이",
+   "tier": "Ⅰ",
+   "keyword": "참격",
+   "price": 146,
+   "source": "한정",
+   "related": "집단: 검계",
+   "first": "이름과 거미의 거울 (거울 던전 7)",
+   "upgrade": false,
+   "effects": {
+    "base": [
+     "호흡 1당, 참격 스킬의 피해량 +1% (최대 15%)"
+    ],
+    "plus": [],
+    "plus2": []
+   },
+   "pack": [
+    "경험기억"
+   ]
+  },
+  {
    "name": "보석 진동자",
    "tier": "Ⅰ",
    "keyword": "진동",
