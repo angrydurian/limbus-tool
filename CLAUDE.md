@@ -4,6 +4,7 @@
 
 ## 프로젝트
 - 본 프로그램은 단일 파일 `limbus-tool.html` (현재 v0.6). 2026-11-02 GitHub로 옮기면서 버전 번호를 v0.1부터 새로 시작했다(v0.1 = 이전 번호 v3.0). 문서에 나오는 v1.x~v3.0은 이전 번호다.
+- **올릴 때는 `python3 -I tools/build_site.py`로 `build/`를 만들어 올린다 (2026-12-08)**: `file_path=build/index.html`, `files`에 도구가 출력한 `icons/*.js` 목록. 한 파일에 그림이 수백 개면 claude.ai가 검사를 못 해 조직 밖 사람에게 안 열리기 때문. 깃허브의 `limbus-tool.html`은 그림을 다 담은 한 파일로 둔다(`build/`는 올리지 않음). 올린 결과에 그림 관련 경고가 나오면 파일당 개수를 줄여(`build_site.py 30`) 다시 올린다.
 - 사이트는 claude.ai 아티팩트 공개 링크 `https://claude.ai/artifact/N4Ndtt57YxjetpMU7aSUJD` 하나로 운영한다. 새 링크를 만들지 않는다(데이터 저장소가 링크별로 따로 생김).
 - 런타임 기능(capabilities)은 그대로 유지한다:
   `{"db":{"rules":[{"path":"identities","read":"view","write":"admin"},{"path":"egos","read":"view","write":"admin"},{"path":"drafts","read":"admin","write":"admin"},{"path":"history","read":"admin","write":"admin"},{"path":"recs","read":"view","write":"admin"}]},"sample":{},"user":{}}`
