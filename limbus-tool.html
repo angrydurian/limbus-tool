@@ -417,6 +417,31 @@ nav.tabs{display:none!important}
 .homebar .btn{padding:8px 16px}
 .homebar .where{font:700 18px var(--serif);color:var(--gold)}
 h1{cursor:pointer}
+
+/* v0.7: 합성표 · 모은 기프트 · 기프트 추천 */
+.gmode{margin-top:12px}
+.gtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.gtools .btn{padding:5px 10px;font-size:13px}
+.gbadge.got{border-color:var(--accent);color:var(--accent)}
+.gbadge.rk0{border-color:var(--accent);color:var(--accent);font-weight:700}
+.gbadge.rk1{border-color:var(--ink);color:var(--ink)}
+.gcard.got{box-shadow:inset 3px 0 0 var(--accent)}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.rcard{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 10px}
+.rcard.ready{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.rcard.done{opacity:.6}
+.rcard .rh{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit}
+.rcard .rh .gt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rcard .rh .gn{font:700 14.5px/1.3 var(--serif);overflow-wrap:anywhere}
+.rprog{font-size:12px;color:var(--muted)}
+.rprog b{color:var(--ink)}
+.rmats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.gchip.mat[aria-pressed="true"]{border-color:var(--accent);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
+.gchip.mat .ck{font-weight:700;width:14px;text-align:center}
+.rpick{font-size:12px;color:var(--muted);width:100%;margin-top:2px}
+.grec .gl{font-size:12.5px;font-weight:700;margin:10px 0 6px}
+.grec .gchip .rkm{font-size:10.5px;color:var(--muted);margin-left:2px}
+.gotbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -706,6 +731,7 @@ function renderAnalysis(){
     wait.forEach((n,i)=>ul.append(checkItem(byId[state.pick[n]],byId[state.pick[n]].support,"서포트 패시브",SORTIE_MAX+i+1,sinCnt)));
     box.append(ul,el("p",{class:"note"},"출격 인원의 스킬 패에 조건 죄악이 필요한 개수만큼 들어 있는지만 보는 간이 점검이에요. 인격을 누르면 그 인격의 분석을 볼 수 있어요."));
     if(typeof synergyCheck==="function"){const sc=synergyCheck(sortie);if(sc)box.append(el("h3",{},"시너지"),sc)}
+    if(typeof giftRecBlock==="function")box.append(el("h3",{},"기프트 추천"),giftRecBlock());
     return;
   }
   const x=byId[state.pick[f]],role=roleOf(f),pos=state.order.indexOf(f);
@@ -2074,7 +2100,7 @@ const GTI=["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","EX"],GKW=["화상","출혈","진동","
 const gByName=Object.fromEntries(GIFTS.map(g=>[g.name,g]));
 const gUsedIn={};GIFTS.forEach(g=>[...(g.recipe||[]),...((g.recipe_pick||{}).from||[])].forEach(r=>{if(gByName[r]&&!(gUsedIn[r]=gUsedIn[r]||[]).includes(g.name))gUsedIn[r].push(g.name)}));
 const gPacks=[...new Set(GIFTS.flatMap(g=>g.pack||[]))].sort((a,b)=>a.localeCompare(b,"ko"));
-const gView={q:"",kw:"",tier:"",src:"",pack:"",sp:"",sort:"tier"};
+const gView={q:"",kw:"",tier:"",src:"",pack:"",sp:"",sort:"tier",mode:"list"};
 const gIcon=g=>el("img",{class:"gico",src:(g&&g.icon&&GIFT_DB.icons[g.icon])||"",alt:"",loading:"lazy",width:"48",height:"48"});
 const gText=g=>[g.name,g.related,g.first,(g.pack||[]).join(" "),...Object.values(g.effects||{}).flat()].join(" ").toLowerCase();
 function gMatch(g){const v=gView;
@@ -2083,7 +2109,7 @@ function gMatch(g){const v=gView;
   if(v.tier&&g.tier!==v.tier)return false;
   if(v.src&&g.source!==v.src)return false;
   if(v.pack&&!(v.pack==="any"?(g.pack||[]).length:(g.pack||[]).includes(v.pack)))return false;
-  if(v.sp==="curse"&&!g.curse)return false;if(v.sp==="hidden"&&!g.hidden)return false;if(v.sp==="upgrade"&&!g.upgrade)return false;if(v.sp==="hard"&&!/하드|익스트림/.test(g.limit||""))return false;
+  if(v.sp==="curse"&&!g.curse)return false;if(v.sp==="hidden"&&!g.hidden)return false;if(v.sp==="upgrade"&&!g.upgrade)return false;if(v.sp==="hard"&&!/하드|익스트림/.test(g.limit||""))return false;if(v.sp==="got"&&!gGot.has(g.name))return false;
   return true}
 const gSort={tier:(a,b)=>GTI.indexOf(a.tier)-GTI.indexOf(b.tier)||a.name.localeCompare(b.name,"ko"),name:(a,b)=>a.name.localeCompare(b.name,"ko"),price:(a,b)=>(a.price||0)-(b.price||0)||a.name.localeCompare(b.name,"ko")};
 const gKwView=k=>k?withIcon(k):el("span",{},"키워드 없음");
@@ -2094,18 +2120,28 @@ function renderGifts(){
   if(!box.dataset.built){box.dataset.built="1";
     const sel=(key,label,opts)=>{const s=el("select",{"aria-label":label,onchange:e=>{gView[key]=e.target.value;drawGifts()}},...opts.map(([v,t])=>el("option",{value:v},t)));s.value=gView[key];return s};
     const q=el("input",{type:"search",placeholder:"이름·효과 검색",id:"giftQ","aria-label":"기프트 검색",oninput:e=>{gView.q=e.target.value.trim();drawGifts()}});
-    box.append(el("div",{class:"gfil"},el("div",{class:"line"},q),el("div",{class:"line"},
+    const seg=el("div",{class:"seg gmode",role:"group","aria-label":"기프트 보기"},
+      ...[["list","목록"],["recipe","합성표"]].map(([m,t])=>el("button",{class:"segb","data-gmode":m,"aria-pressed":String(gView.mode===m),onclick:()=>{gView.mode=m;drawGifts()}},t)));
+    box.append(seg,el("div",{class:"gtools"},el("span",{id:"gotCount"}),el("button",{class:"btn ghost",id:"gotReset",onclick:gResetGot},"새 던전 시작 (모은 기프트 비우기)")));
+    box.append(el("div",{class:"gfil",id:"giftFil"},el("div",{class:"line"},q),el("div",{class:"line"},
       sel("kw","키워드",[["","키워드 전체"],...GKW.map(k=>[k,k]),["none","키워드 없음"]]),
       sel("tier","등급",[["","등급 전체"],...GTI.map(t=>[t,t])]),
       sel("src","획득처",[["","획득처 전체"],["통상","통상"],["한정","한정"],["합성","합성"]]),
       sel("pack","팩",[["","팩 전체"],["any","팩 전용만"],...gPacks.map(p=>[p,p])]),
-      sel("sp","특수",[["","특수 전체"],["curse","저주/축복"],["hidden","히든"],["upgrade","강화 가능"],["hard","하드·익스트림 한정"]]),
-      sel("sort","정렬",[["tier","등급순"],["name","이름순"],["price","가격순"]]))),
+      sel("sp","특수",[["","특수 전체"],["curse","저주/축복"],["hidden","히든"],["upgrade","강화 가능"],["hard","하드·익스트림 한정"],["got","모은 기프트"]]),
+      sel("sort","정렬",[["tier","등급순"],["name","이름순"],["price","가격순"],["deck","지금 편성 기준"]]))),
       el("div",{class:"gcount",id:"giftCount"}),el("div",{class:"glist",id:"giftList"}));
   }
   drawGifts();
 }
-function drawGifts(){const list=GIFTS.filter(gMatch).sort(gSort[gView.sort]);const box=$("#giftList");box.textContent="";
+function drawGifts(){
+  document.querySelectorAll("[data-gmode]").forEach(b=>b.setAttribute("aria-pressed",String(gView.mode===b.dataset.gmode)));
+  const gc=$("#gotCount");if(gc)gc.textContent=`모은 기프트 ${gGot.size}개`;
+  if(gView.mode==="recipe"){$("#giftFil").classList.add("hide");drawRecipes();return}
+  $("#giftFil").classList.remove("hide");
+  gProf=gView.sort==="deck"?deckProfile():null;
+  const list=GIFTS.filter(gMatch).sort(gProf?gDeckSort:gSort[gView.sort]);const box=$("#giftList");box.textContent="";
+  if(gProf&&!gProf.n)box.append(el("p",{class:"note"},"편성 화면에서 출격 인원을 정하면 그 편성에 맞는 순서로 보여 줘요."));
   $("#giftCount").textContent=`${list.length}개 / 전체 ${GIFTS.length}개 · 데이터 ${GIFT_DB.at||""}`;
   if(!list.length)box.append(el("p",{class:"empty"},"조건에 맞는 기프트가 없어요."));
   box.append(...list.map(gCard))}
@@ -2127,6 +2163,88 @@ function openGift(name){
   openSheet(g.name,b,$("#sheet").classList.contains("open"));
 }
 $("#homeGiftCount").textContent=GIFTS.length+"개";
+
+/* ================= v0.7: 모은 기프트 · 합성표 · 기프트 추천 ================= */
+const GOT_KEY="limbus-gift-got"; // 던전 한 판용이라 이 기기에만 저장 (계정 동기화·백업 코드에는 넣지 않음)
+let gGot=new Set();try{const a=JSON.parse(localStorage.getItem(GOT_KEY)||"[]");if(Array.isArray(a))gGot=new Set(a.filter(n=>gByName[n]))}catch(e){}
+function gGotSave(){try{localStorage.setItem(GOT_KEY,JSON.stringify([...gGot]))}catch(e){}}
+function gRedraw(){if($("#giftList"))drawGifts()}
+function gSetGot(n,on){on?gGot.add(n):gGot.delete(n);gGotSave();gRedraw();document.querySelectorAll(".gotbtn").forEach(b=>{if(b.dataset.g===n){b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ 모음":"모음 ☐"}})}
+function gResetGot(){if(!gGot.size)return;if(!confirm(`모은 기프트 ${gGot.size}개를 모두 비울까요?`))return;gGot.clear();gGotSave();gRedraw()}
+/* 합성 진행도: 재료 중 실제 기프트 + '조각 중 n개 고르기' */
+function recipeProg(g){
+  const mats=(g.recipe||[]).filter(r=>gByName[r]);let need=mats.length,have=mats.filter(r=>gGot.has(r)).length;
+  if(g.recipe_pick){const k=g.recipe_pick.count||0;need+=k;have+=Math.min(k,(g.recipe_pick.from||[]).filter(r=>gGot.has(r)).length)}
+  return {need,have,ready:need>0&&have>=need,done:gGot.has(g.name)}}
+const RECIPES=GIFTS.filter(g=>(g.recipe||[]).length);
+function matChip(n){const g=gByName[n];if(!g)return null;const on=gGot.has(n);
+  return el("button",{class:"gchip mat","aria-pressed":String(on),title:on?"모음 해제":"모음으로 표시",onclick:()=>gSetGot(n,!on)},el("span",{class:"ck","aria-hidden":"true"},on?"✓":"☐"),gIcon(g),el("span",{},el("span",{class:"gtier"},g.tier),n))}
+function drawRecipes(){
+  const box=$("#giftList");box.textContent="";
+  const rows=RECIPES.map(g=>({g,p:recipeProg(g)})).sort((a,b)=>(a.p.done-b.p.done)||(b.p.ready-a.p.ready)||(b.p.have/b.p.need-a.p.have/a.p.need)||GTI.indexOf(b.g.tier)-GTI.indexOf(a.g.tier)||a.g.name.localeCompare(b.g.name,"ko"));
+  const ready=rows.filter(r=>r.p.ready&&!r.p.done).length;
+  $("#giftCount").textContent=`합성 기프트 ${RECIPES.length}개 · 지금 합성 가능 ${ready}개 · 재료를 눌러 모은 것을 표시해요`;
+  const list=el("div",{class:"rlist"});
+  rows.forEach(({g,p})=>{
+    const mats=el("div",{class:"rmats"});
+    (g.recipe||[]).forEach((r,i)=>{if(i)mats.append(el("span",{"aria-hidden":"true"},"+"));mats.append(matChip(r)||el("span",{class:"gchip none"},r))});
+    if(g.recipe_pick){mats.append(el("div",{class:"rpick"},`${g.recipe_pick.count}개 고르기:`));(g.recipe_pick.from||[]).forEach(r=>{const c=matChip(r);if(c)mats.append(c)})}
+    list.append(el("div",{class:"rcard"+(p.done?" done":p.ready?" ready":"")},
+      el("button",{class:"rh",onclick:()=>openGift(g.name)},gIcon(g),el("span",{class:"gt"},el("span",{class:"gn"},el("span",{class:"gtier"},g.tier),g.name),
+        el("span",{class:"rprog"},"재료 ",el("b",{},`${p.have}/${p.need}`),p.done?" · 이미 모음":p.ready?" · 합성 가능":"",g.recipe_note?` · [${g.recipe_note}]`:""))),
+      mats));
+  });
+  box.append(list)}
+/* 기프트 추천: 출격 인격의 상태 키워드 수와 스킬 공격 유형 비율로 묶음을 정함 */
+const GREC={core:3,typeShare:0.3}; // 핵심 = 같은 상태 키워드 출격 3명 이상, 공격 유형은 출격 스킬 30% 이상이면 보조
+const GSTATUS=["화상","출혈","진동","파열","침잠","호흡","충전"],GTYPES=["참격","관통","타격"];
+let gProf=null;
+function deckProfile(){
+  const xs=state.order.filter(n=>roleOf(n)==="go").map(n=>byId[state.pick[n]]).filter(Boolean);
+  const kw={},ty={};let tot=0;
+  xs.forEach(x=>{(x.keywords||[]).forEach(k=>{if(GSTATUS.includes(k))kw[k]=(kw[k]||0)+1});
+    (x.skills||[]).filter(s=>["S1","S2","S3"].includes(s.slot)).forEach(s=>{const q=s.qty||{S1:3,S2:2,S3:1}[s.slot];if(GTYPES.includes(s.type)){ty[s.type]=(ty[s.type]||0)+q;tot+=q}})});
+  return {n:xs.length,kw,ty,tot}}
+/* 0 핵심 · 1 보조 · 2 범용 · 3 해당 없음 */
+function giftRank(g,p){
+  if(!g.keyword)return 2;
+  if(GSTATUS.includes(g.keyword)){const c=p.kw[g.keyword]||0;return c>=GREC.core?0:c>=1?1:3}
+  return p.tot&&(p.ty[g.keyword]||0)/p.tot>=GREC.typeShare?1:3}
+const RANK_NAME=["핵심","보조","범용",""];
+const gDeckSort=(a,b)=>giftRank(a,gProf)-giftRank(b,gProf)||GTI.indexOf(b.tier)-GTI.indexOf(a.tier)||a.name.localeCompare(b.name,"ko");
+let gRecPack=false;
+function giftRecBlock(){
+  const p=deckProfile(),box=el("div",{class:"grec"});
+  if(!p.n){box.append(el("p",{class:"note"},"출격 인원을 정하면 맞는 기프트를 추천해요."));return box}
+  const kws=Object.entries(p.kw).sort((a,b)=>b[1]-a[1]),tys=GTYPES.filter(t=>p.ty[t]).map(t=>[t,Math.round(p.ty[t]/p.tot*100)]);
+  box.append(el("p",{class:"note",style:"margin:0 0 6px"},"상태 키워드: ",kws.length?kws.map(([k,c])=>`${k} ${c}명`).join(", "):"없음"," · 공격 유형: ",tys.map(([t,c])=>`${t} ${c}%`).join(", ")||"없음"));
+  const pick=g=>gRecPack||!((g.pack||[]).length||g.hidden||g.curse);
+  const chip=g=>{const c=gChip(g.name);if(gUsedIn[g.name])c.append(el("span",{class:"rkm"},"재료"));return c};
+  [[0,`핵심 (같은 상태 키워드 출격 ${GREC.core}명 이상)`],[1,`보조 (상태 키워드 1~${GREC.core-1}명, 또는 공격 유형 ${GREC.typeShare*100}% 이상)`]].forEach(([r,t])=>{
+    const gs=GIFTS.filter(g=>pick(g)&&giftRank(g,p)===r).sort((a,b)=>GTI.indexOf(b.tier)-GTI.indexOf(a.tier)||a.name.localeCompare(b.name,"ko"));
+    box.append(el("div",{class:"gl"},`${t} · ${gs.length}개`));
+    if(!gs.length){box.append(el("p",{class:"note",style:"margin:0"},"해당 기프트 없음"));return}
+    box.append(el("div",{class:"gchips"},...gs.slice(0,12).map(chip)));
+    if(gs.length>12)box.append(el("p",{class:"note",style:"margin:4px 0 0"},`등급 높은 12개만 보여요. 나머지는 아래 버튼으로 기프트 화면에서 봐요.`))});
+  const cb=el("input",{type:"checkbox",checked:gRecPack,onchange:e=>{gRecPack=e.target.checked;renderAnalysis()}});
+  box.append(el("div",{class:"gtools"},el("label",{},cb," 팩 전용·히든·저주 포함"),
+    el("button",{class:"btn ghost",onclick:()=>{Object.assign(gView,{mode:"list",sort:"deck",q:"",kw:"",tier:"",src:"",pack:"",sp:""});goTab("gift");syncGiftFilters();drawGifts()}},"기프트 화면에서 편성 기준으로 보기")),
+    el("p",{class:"note"},"범용(키워드 없는) 기프트 "+GIFTS.filter(g=>pick(g)&&!g.keyword).length+"개는 어느 편성에나 쓸 수 있어요."));
+  return box}
+function syncGiftFilters(){const f=$("#giftFil");if(!f)return;const map={"키워드":"kw","등급":"tier","획득처":"src","팩":"pack","특수":"sp","정렬":"sort"};
+  f.querySelectorAll("select").forEach(s=>{const k=map[s.getAttribute("aria-label")];if(k)s.value=gView[k]});const q=$("#giftQ");if(q)q.value=gView.q}
+/* 목록 카드·상세에 모음 표시와 추천 묶음 */
+const _gCard0=gCard;
+gCard=function(g){const c=_gCard0(g),m=c.querySelector(".gm");
+  if(gGot.has(g.name)){c.classList.add("got");m.append(el("span",{class:"gbadge got"},"모음"))}
+  if(gProf&&gProf.n){const r=giftRank(g,gProf);if(r<3)m.prepend(el("span",{class:"gbadge rk"+r},RANK_NAME[r]))}
+  return c};
+const _openGift0=openGift;
+openGift=function(name){_openGift0(name);const g=gByName[name];if(!g)return;const on=gGot.has(name);
+  const b=el("button",{class:"btn ghost gotbtn","data-g":name,"aria-pressed":String(on),style:"margin:0 0 10px",onclick:()=>gSetGot(name,!gGot.has(name))},on?"✓ 모음":"모음 ☐");
+  const bd=$("#sheetBody"),h=bd.querySelector(".ghead");h?h.after(b):bd.prepend(b);
+  if(g.recipe){const p=recipeProg(g);const sec=[...bd.querySelectorAll(".sec")].find(x=>x.textContent.startsWith("조합식"));if(sec)sec.append(el("span",{class:"note",style:"margin-left:8px;font-weight:400"},`모은 재료 ${p.have}/${p.need}`))}};
+
 
 /* ================= v0.6: 시너지 ================= */
 const SYNS=(typeof GH_DB!=="undefined"&&GH_DB.synergies)||[];
