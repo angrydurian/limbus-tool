@@ -2333,11 +2333,12 @@ const CHANGELOG=(typeof GH_DB!=="undefined"&&Array.isArray(GH_DB.changelog))?GH_
 const SEEN_KEY="limbus-news-seen";
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const shortDate=t=>t?t.slice(5).replace("-","/"):"";
+const newsKey=r=>r.kind==="info"?"info-"+r.date:r.version; /* 신규 인격 정보 카드(2026-12-09)는 버전 대신 날짜로 구분 */
 function newsCount(r){const c=o=>Object.values(o||{}).reduce((a,v)=>a+v.length,0);return {ie:c(r.identities)+c(r.egos),g:c(r.gifts),e:(r.events||[]).length}}
 function newsCard(r,open){
   const n=newsCount(r),sum=[n.ie?`인격·E.G.O ${n.ie}`:"",n.g?`기프트 ${n.g}`:"",n.e?`이벤트 ${n.e}`:""].filter(Boolean).join(" · ");
   const d=el("details",{class:"ncard"});if(open)d.open=true;
-  d.append(el("summary",{},el("span",{class:"nv"},r.version),el("span",{class:"nd"},r.date||""),sum?el("span",{class:"ns"},sum):null));
+  d.append(el("summary",{},el("span",{class:"nv"},r.label||r.version),el("span",{class:"nd"},r.date||""),sum?el("span",{class:"ns"},sum):null));
   const inner=el("div",{class:"nin"});
   const LBL={added:"추가",changed:"수정",removed:"삭제"};
   if(n.ie){const sec=el("div",{class:"nsec"},el("h4",{},"인격·E.G.O 업데이트"));
@@ -2359,14 +2360,14 @@ function newsCard(r,open){
         e.link&&/^https:\/\//.test(e.link)?el("a",{href:e.link,target:"_blank",rel:"noopener noreferrer"},"공지 보기"):null,
         e.note?el("span",{class:"nt"},e.note):null))});
     inner.append(el("div",{class:"nsec"},el("h4",{},"신규 이벤트"),ul))}
-  if(!n.ie&&!n.g&&!n.e)inner.append(el("p",{class:"note",style:"margin:0"},"이번 버전에는 새로 들어온 인격·기프트·이벤트가 없어요."));
+  if(!n.ie&&!n.g&&!n.e)inner.append(el("p",{class:"note",style:"margin:0"},(r.kind==="info"?"이번 업데이트에는":"이번 버전에는")+" 새로 들어온 인격·기프트·이벤트가 없어요."));
   d.append(inner);return d}
 function renderNews(){
   const box=$("#homeNews");if(!box)return;box.textContent="";
   if(!CHANGELOG.length){box.classList.add("hide");return}
   box.classList.remove("hide");
   let seen=null;try{seen=localStorage.getItem(SEEN_KEY)}catch(e){}
-  const latest=CHANGELOG[0].version,isNew=seen!==latest;
+  const latest=newsKey(CHANGELOG[0]),isNew=seen!==latest;
   const badge=isNew?el("span",{class:"newb"},"NEW"):null;
   box.append(el("h2",{},el("span",{},"업데이트 소식",badge),el("small",{},"최신순")));
   const body=el("div",{class:"nbody"});
