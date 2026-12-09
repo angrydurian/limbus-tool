@@ -179,7 +179,7 @@ def check_ego(x, tag):
     if not isinstance(c, list) or not all(isinstance(v, list) and len(v) == 2 for v in c): p.append('cost는 [["분노",2],...] 형식')
     if not isinstance(x.get("awaken"), dict): p.append("awaken(각성 스킬) 없음")
     for k, v in (x.get("res") or {}).items():
-        if v not in ("취약", "보통", "내성", "견딤"): p.append(f"res.{k} 값 '{v}'는 취약/보통/내성/견딤이 아님")
+        if v not in ("취약", "약점", "보통", "견딤", "내성"): p.append(f"res.{k} 값 '{v}'는 취약/약점/보통/견딤/내성이 아님")
     return [f"{tag}: {m}" for m in p]
 
 
