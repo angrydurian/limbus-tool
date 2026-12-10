@@ -898,7 +898,9 @@
    "name": "광역 난사",
    "icon": "kw054.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 가중치가 여러 개여도, 코인은 그중 1명만 때림"
+   ],
    "support": [],
    "source": null,
    "checked": false,
