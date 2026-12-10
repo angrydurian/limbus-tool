@@ -179,7 +179,9 @@ def check_ego(x, tag):
     if not isinstance(c, list) or not all(isinstance(v, list) and len(v) == 2 for v in c): p.append('cost는 [["분노",2],...] 형식')
     if not isinstance(x.get("awaken"), dict): p.append("awaken(각성 스킬) 없음")
     for k, v in (x.get("res") or {}).items():
-        if v not in ("취약", "보통", "내성", "견딤"): p.append(f"res.{k} 값 '{v}'는 취약/보통/내성/견딤이 아님")
+        if v not in ("취약", "약점", "보통", "견딤", "내성"): p.append(f"res.{k} 값 '{v}'는 취약/약점/보통/견딤/내성이 아님")
+    r = x.get("release")
+    if r is not None and not re.fullmatch(r"\d{4}\.\d{2}\.\d{2}", str(r)): p.append(f"release 값 '{r}'는 2023.02.27 같은 날짜 형식이 아님")
     return [f"{tag}: {m}" for m in p]
 
 
@@ -220,6 +222,8 @@ def db(body, rep):
             eid = ("c-" if kind == "identities" else "e-") + base36(int(time.time() * 1000) + len(pend[kind]))
         x.pop("id", None)
         if kind == "identities": x.setdefault("src", "capture")
+        if eid in cur[kind] and not x.get("release") and cur[kind][eid].get("release"):  # 출시일 없이 고치면 기존 출시일 유지
+            x["release"] = cur[kind][eid]["release"]
         pend[kind][eid] = {"data": x}
     if probs: raise Fail("검사에서 걸렸어요:\n" + "\n".join("- " + p for p in probs))
     todo = {n: {i: w for i, w in items.items() if same_as(cur[n].get(i), w, n) is False} for n, items in pend.items()}
