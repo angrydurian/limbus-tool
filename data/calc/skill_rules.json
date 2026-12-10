@@ -1447,6 +1447,7 @@
        "v": 4,
        "per": true,
        "max": 20,
+       "dtype": "참격",
        "unit": "충전 위력"
       }
      ]
@@ -1493,6 +1494,7 @@
        "v": 4,
        "per": true,
        "max": 20,
+       "dtype": "참격",
        "unit": "충전 위력"
       }
      ]
@@ -1543,7 +1545,8 @@
        "t": "extra",
        "v": 5,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     },
@@ -1557,7 +1560,8 @@
        "t": "extra",
        "v": 5,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     },
@@ -1571,7 +1575,8 @@
        "t": "extra",
        "v": 5,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     },
@@ -1585,7 +1590,8 @@
        "t": "extra",
        "v": 5,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     },
@@ -4668,7 +4674,8 @@
        "t": "extra",
        "v": 10,
        "per": true,
-       "max": 30
+       "max": 30,
+       "dtype": "참격"
       }
      ]
     }
@@ -4726,7 +4733,8 @@
        "t": "extra",
        "v": 25,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     }
@@ -5596,6 +5604,7 @@
        "v": 7,
        "per": true,
        "max": 56,
+       "dtype": "관통",
        "unit": "대상의 쐐기 - 싱클레어"
       }
      ]
@@ -7125,6 +7134,7 @@
        "v": 2,
        "per": true,
        "max": null,
+       "dtype": "참격",
        "unit": "얽힘",
        "crit": true
       }
@@ -7171,6 +7181,7 @@
        "v": 3,
        "per": true,
        "max": null,
+       "dtype": "참격",
        "unit": "얽힘",
        "crit": true
       }
@@ -7260,6 +7271,7 @@
        "v": 4,
        "per": true,
        "max": null,
+       "dtype": "참격",
        "unit": "얽힘",
        "crit": true
       }
@@ -7375,6 +7387,7 @@
        "v": 0.1,
        "per": true,
        "max": null,
+       "dtype": "참격",
        "unit": "소모값"
       }
      ]
@@ -7390,6 +7403,7 @@
        "v": 4,
        "per": true,
        "max": null,
+       "dtype": "참격",
        "unit": "얽힘",
        "crit": true
       }
@@ -7646,7 +7660,8 @@
        "t": "extra",
        "v": 10,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -7660,7 +7675,8 @@
        "t": "extra",
        "v": 15,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     }
@@ -12045,6 +12061,7 @@
        "v": 10,
        "per": true,
        "max": 50,
+       "dtype": "참격",
        "unit": "충전 위력"
       }
      ]
@@ -12446,6 +12463,7 @@
        "v": 5,
        "per": true,
        "max": 30,
+       "dtype": "타격",
        "unit": "질투 공명 수"
       }
      ]
@@ -12548,6 +12566,7 @@
        "v": 7,
        "per": true,
        "max": 42,
+       "dtype": "타격",
        "unit": "질투 공명 수"
       }
      ]
@@ -12764,7 +12783,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -12778,7 +12798,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -12792,7 +12813,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     }
@@ -12850,7 +12872,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -12864,7 +12887,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -12878,7 +12902,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -12892,7 +12917,8 @@
        "t": "extra",
        "v": 1,
        "per": true,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     }
@@ -13838,6 +13864,7 @@
        "v": 5,
        "per": true,
        "max": 30,
+       "dtype": "참격",
        "unit": "질투 공명 수"
       }
      ]
@@ -17287,6 +17314,7 @@
        "v": 25,
        "per": false,
        "max": null,
+       "dtype": "참격",
        "crit": true
       }
      ]
@@ -17994,6 +18022,7 @@
        "v": 6,
        "per": true,
        "max": 48,
+       "dtype": "관통",
        "unit": "대상의 쐐기 - 돈키호테",
        "reuse_only": true
       }
@@ -18141,7 +18170,8 @@
        "t": "extra",
        "v": 15,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     }
@@ -19063,6 +19093,7 @@
        "v": 1,
        "per": true,
        "max": 20,
+       "dtype": "타격",
        "unit": "대상의 화상과 출혈의 합"
       }
      ]
@@ -19259,6 +19290,7 @@
        "v": 2,
        "per": true,
        "max": 50,
+       "dtype": "참격",
        "unit": "대상의 화상과 출혈의 합"
       }
      ]
@@ -19274,6 +19306,7 @@
        "v": 2,
        "per": true,
        "max": 50,
+       "dtype": "참격",
        "unit": "대상의 화상과 출혈의 합"
       }
      ]
@@ -19289,6 +19322,7 @@
        "v": 1,
        "per": true,
        "max": 25,
+       "dtype": "관통",
        "unit": "대상의 화상과 출혈의 합"
       }
      ]
@@ -19304,6 +19338,7 @@
        "v": 1,
        "per": true,
        "max": 25,
+       "dtype": "타격",
        "unit": "대상의 화상과 출혈의 합"
       }
      ]
@@ -19320,7 +19355,8 @@
        "t": "extra",
        "v": 25,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "참격"
       }
      ]
     }
@@ -19384,7 +19420,8 @@
        "t": "extra",
        "v": 100,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "타격"
       }
      ]
     }
@@ -19535,7 +19572,8 @@
        "t": "extra",
        "v": 100,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19715,7 +19753,8 @@
        "t": "extra",
        "v": 15,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19744,7 +19783,8 @@
        "t": "extra",
        "v": 15,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19790,7 +19830,8 @@
        "t": "extra",
        "v": 15,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19863,7 +19904,8 @@
        "t": "extra",
        "v": 20,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19907,7 +19949,8 @@
        "t": "extra",
        "v": 20,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     },
@@ -19968,7 +20011,8 @@
        "t": "extra",
        "v": 20,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "관통"
       }
      ]
     }
@@ -21151,7 +21195,8 @@
        "t": "extra",
        "v": 30,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "타격"
       }
      ]
     },
@@ -21165,7 +21210,8 @@
        "t": "extra",
        "v": 30,
        "per": false,
-       "max": null
+       "max": null,
+       "dtype": "타격"
       }
      ]
     }
@@ -21869,6 +21915,7 @@
        "v": 5,
        "per": true,
        "max": 20,
+       "dtype": "타격",
        "unit": "무두질된 죄수"
       }
      ]

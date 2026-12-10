@@ -3,7 +3,7 @@ data/db/identities.json의 스킬 fx·cf 문장에서 위력·피해 효과를 �
 사용 (저장소 맨 위에서): python3 -I tools/skill_calc.py   → 결과 개수와 결과 보고(data/calc/skill_rules_fail.md)
 효과 t: power(최종·기본·스킬 위력) / coin(코인 위력) / clash(합 위력) / dmg(피해량 %) / lv(공격 레벨)
         reuse(이 코인 v회 재사용) / convert(코인 위력 증가 1당 최종 위력 v, 피해량 dmg%로 바꿈)
-        extra(이 코인 최종 피해량의 v%만큼 추가 피해) / flat(추가 피해 +v, 고정)
+        extra(이 코인 최종 피해량의 v%만큼 추가 피해, dtype: 참격·관통·타격이면 그 내성을 따름) / flat(추가 피해 +v, 고정)
   v: 1회 값(부호 포함), per: 비례형('N당', '(…× N)', '…만큼'), max: (최대 M) — 고점은 비례형이면 max까지 적용
 규칙 하나: {src:'fx'|코인번호, i:문장 순서, text, cond(조건 글), eff:[…], ctx?(윗줄: '- …'로 시작하는 줄의 조건), prob?(확률 효과)}"""
 import json, re, collections
@@ -19,7 +19,7 @@ REUSE = re.compile(r"코인\s*(\d+)\s*회 재사용")
 REUSE2 = re.compile(r"(?<!스킬 )(?:이 )?코인\s*재사용(?! 시)")  # '이 코인 재사용 (스킬당 2회)', '확률로 코인 재사용'
 REUSE_N = re.compile(r"(?:스킬\s*당|턴\s*당|최대)\s*(?:최대\s*)?(\d+)\s*회")
 # '이 코인 최종 피해량의 25%만큼 참격 피해', '(얽힘 × 2)%만큼', '피해량 10% 만큼 추가 피해' (체력 회복·얻음은 아님)
-EXTRA = re.compile(r"피해량(?:의)?\s*(?:\(([^()]*)\)|(\d+(?:\.\d+)?))\s*%?\s*만큼\s*(?:모든 공격 대상에게\s*)?(?:추가\s*)?(?:참격|관통|타격)?\s*(?:추가\s*)?피해(?![량를])")
+EXTRA = re.compile(r"피해량(?:의)?\s*(?:\(([^()]*)\)|(\d+(?:\.\d+)?))\s*%?\s*만큼\s*(?:모든 공격 대상에게\s*)?(?:추가\s*)?(참격|관통|타격)?\s*(?:추가\s*)?피해(?![량를])")
 FLAT = re.compile(r"추가\s*(?:참격|관통|타격)?\s*피해\s*\+?\s*(\d+)(?!\s*%)")              # '추가 피해 +3', '추가 타격 피해 5'
 CONVERT = re.compile(r"코인 위력이 최종적으로 증가할 때 1당 최종 위력 \+(\d+), 피해량 \+(\d+)%")
 ANY = re.compile(T + r"(\s*[+-]|(?:이|가)?\s*\d+(?:\.\d+)?\s*%?\s*(증가|감소))|" + MANCH.pattern + "|" + PAREN.pattern + "|" + REUSE.pattern + "|" + REUSE2.pattern + "|" + EXTRA.pattern + "|" + FLAT.pattern)
@@ -91,10 +91,12 @@ def parse(text):
         effs.append({"t": TGT[name], "v": num(k.group(1)) * (1 if word == "증가" else -1), "per": True, "max": (num(mx.group(1)) if mx else None),
                      "unit": inner.split("당")[0].strip() or None, "_at": m.start()})
     for m in EXTRA.finditer(text):
-        inner, n = m.groups()
+        inner, n, dt = m.groups()
         tail = text[m.end():m.end() + 30]
         mx = MAX.search(tail)
         e = {"t": "extra", "v": num(n) if n else 1, "per": False, "max": (num(mx.group(1)) if mx else None), "_at": m.start()}
+        if dt:  # 관통 추가 피해면 관통 내성을 따름 (사용자 확인 2026-12-10)
+            e["dtype"] = dt
         if inner is not None:  # '(얽힘 × 2)' / '(소모값/10)' / '(대상의 화상과 출혈의 합)'
             k, d = re.search(r"[×xX*]\s*(\d+(?:\.\d+)?)\s*$", inner), re.search(r"/\s*(\d+)\s*$", inner)
             e.update(per=True, v=num(k.group(1)) if k else (round(1 / int(d.group(1)), 4) if d else 1),
