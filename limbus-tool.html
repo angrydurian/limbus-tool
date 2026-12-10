@@ -2451,7 +2451,8 @@ function cSkill(sk,mine,foe,useBuffs){
     let acc=base,accE=base;dmgHi=0;dmgAvg=0;
     cps.forEach(c=>{acc+=Math.max(c,0);accE+=c*p;dmgHi+=Math.max(0,acc+cS.fixed)*m1*m2;dmgAvg+=Math.max(0,accE+cS.fixed)*m1*m2});
     dmgHi=Math.max(0,dmgHi);dmgAvg=Math.max(0,dmgAvg)}
-  return {lv,lvClash,clashHi,clashLo,clashAvg,dmgHi,dmgAvg}}
+  const avg=base+cps.reduce((a,c)=>a+c*p,0); /* 합을 안 하는 수비용: 합 위력·레벨 보정 없이 */
+  return {lv,lvClash,clashHi,clashLo,clashAvg,dmgHi,dmgAvg,hi,lo,avg}}
 
 /* 합 표시: [합 불가능] / 조건부 합 불가능 / [합 가능 가드·반격] / 일반 수비(합 안 함) */
 function cClashTag(sk){
@@ -2506,16 +2507,16 @@ function cDraw(){
   const tb=el("table",{class:"ctab"},el("thead",{},el("tr",{},...["스킬","합 위력 (최저~최고)","합 기대값","피해 고점","피해 기대값"].map(t=>el("th",{},t)))));
   const body=el("tbody");
   skills.forEach(sk=>{const a=cSkill(sk,mine,foe,true),z=cSkill(sk,mine,foe,false);
-    const tag=cClashTag(sk),noClash=tag&&(tag.t==="no"||tag.t==="none");
-    const clashCell=noClash?el("td",{class:"cno"},tag.l):el("td",{},el("b",{class:"cbig"},a.clashLo+" ~ "+a.clashHi),diff(a.clashHi,z.clashHi,ri),a.lvClash?el("span",{class:"csub"},"레벨 보정 "+(a.lvClash>0?"+":"")+a.lvClash):"");
-    const avgCell=noClash?el("td",{class:"cno"},"–"):el("td",{},r1(a.clashAvg),diff(a.clashAvg,z.clashAvg,r1));
+    const tag=cClashTag(sk),noClash=tag&&tag.t==="no",defOnly=tag&&tag.t==="none";
+    const clashCell=noClash?el("td",{class:"cno"},tag.l):defOnly?el("td",{},el("b",{class:"cbig"},a.lo+" ~ "+a.hi),diff(a.hi,z.hi,ri),el("span",{class:"csub"},"수비 위력 (합 아님)")):el("td",{},el("b",{class:"cbig"},a.clashLo+" ~ "+a.clashHi),diff(a.clashHi,z.clashHi,ri),a.lvClash?el("span",{class:"csub"},"레벨 보정 "+(a.lvClash>0?"+":"")+a.lvClash):"");
+    const avgCell=noClash?el("td",{class:"cno"},"–"):defOnly?el("td",{},r1(a.avg),diff(a.avg,z.avg,r1)):el("td",{},r1(a.clashAvg),diff(a.clashAvg,z.clashAvg,r1));
     body.append(el("tr",{class:noClash?"crow-no":""},
       el("td",{class:"cname"},el("b",{},CSLOT[sk.slot],tag?el("span",{class:"ctag ctag-"+tag.t,title:tag.d||""},tag.l):""),el("span",{class:"csub"},sk.name),el("span",{class:"csub"},[sk.sin,sk.type,"Lv "+a.lv,"기본 "+sk.base+" / 코인 "+(sk.cp>=0?"+":"")+sk.cp+" ×"+sk.coins].join(" · "))),
       clashCell,avgCell,
       el("td",{},el("b",{class:"cbig"},ri(a.dmgHi)),diff(a.dmgHi,z.dmgHi,ri)),
       el("td",{},ri(a.dmgAvg),diff(a.dmgAvg,z.dmgAvg,ri))))});
   tb.append(body);out.append(el("div",{class:"cscroll"},tb));
-  out.append(el("p",{class:"note"},"합 불가능 스킬과 일반 가드·반격·회피는 합을 하지 않아 합 칸이 비어 있어요(합 가능 가드·반격은 계산). 조건부 합 불가능은 표시만 하고 계산은 해요. 가드·회피는 피해가 없어 '–', 반격은 물리 내성 없이 죄악 내성만 계산해요."))}
+  out.append(el("p",{class:"note"},"합 불가능 스킬은 합 칸이 비어 있어요. 일반 가드·반격·회피는 합을 하지 않지만 수비 위력(위력·수비 위력 버프만, 합 위력·레벨 보정 제외)을 보여 줘요. 합 가능 가드·반격은 합 위력으로 계산해요. 조건부 합 불가능은 표시만 하고 계산은 해요. 가드·회피는 피해가 없어 '–', 반격은 물리 내성 없이 죄악 내성만 계산해요."))}
 
 (function(){const st=document.createElement("style");st.textContent=`
 #calcBody h3{margin:0 0 10px;font-size:16px}#calcBody h4{margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
