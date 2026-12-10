@@ -148,6 +148,8 @@ def parse(text):
 
 def main():
     ids = json.load(open("data/db/identities.json", encoding="utf8"))["identities"]
+    # 사용자가 정한 기본값: {sinner, name, slot, text(문장 일부), on, n, note}
+    ovr = json.load(open("data/calc/rule_overrides.json", encoding="utf8"))["rules"]
     out, fails, n_hit, n_ok = {}, collections.defaultdict(list), 0, 0
     for x in ids:
         for si, s in enumerate(x.get("skills", [])):
@@ -169,6 +171,11 @@ def main():
                         par = next((p for p in reversed(fl[:i]) if not p.lstrip().startswith("-")), None)
                         if par:
                             r["ctx"] = par
+                    if "가중치보다 낮은" in f:  # 1인 기준: (공격 가중치 − 1)번 (사용자 결정 2026-12-10)
+                        r["wt"] = True
+                    for o in ovr:
+                        if o["sinner"] == x["sinner"] and o["name"] == x["name"] and o["slot"] == s["slot"] and o["text"] in f:
+                            r["set"] = {"on": o["on"], "n": o.get("n", 1)}
                     if "확률" in f or "확률" in (r.get("ctx") or ""):
                         r["prob"] = True
                     rules.append(r)

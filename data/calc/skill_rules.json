@@ -3059,7 +3059,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -5291,7 +5292,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -7078,7 +7080,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -7246,7 +7249,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 1,
@@ -7362,7 +7366,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 2,
@@ -8599,7 +8604,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -10343,7 +10349,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -10433,7 +10440,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -12456,7 +12464,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 1,
@@ -12545,7 +12554,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 1,
@@ -12731,7 +12741,8 @@
        "max": null
       }
      ],
-     "ctx": "[사용시]"
+     "ctx": "[사용시]",
+     "wt": true
     },
     {
      "src": 4,
@@ -12956,7 +12967,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -17267,7 +17279,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -17419,7 +17432,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     }
    ],
    "4": [
@@ -17659,7 +17673,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -17732,7 +17747,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 5,
@@ -19751,7 +19767,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 1,
@@ -19902,7 +19919,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": 1,
@@ -21440,7 +21458,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -21602,7 +21621,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     },
     {
      "src": "fx",
@@ -21812,7 +21832,8 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "wt": true
     }
    ],
    "3": [
