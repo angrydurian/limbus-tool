@@ -1842,7 +1842,11 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "set": {
+      "on": true,
+      "n": 10
+     }
     },
     {
      "src": "fx",
