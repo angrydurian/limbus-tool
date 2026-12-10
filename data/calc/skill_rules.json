@@ -212,7 +212,8 @@
        "t": "reuse",
        "v": 3,
        "per": false,
-       "max": null
+       "max": null,
+       "crit": true
       }
      ]
     }
@@ -11696,7 +11697,8 @@
        "v": 10,
        "per": true,
        "max": null,
-       "unit": "소모한 호흡 위력"
+       "unit": "소모한 호흡 위력",
+       "crit": true
       }
      ]
     }
@@ -11773,7 +11775,8 @@
        "v": 10,
        "per": true,
        "max": null,
-       "unit": "소모한 호흡 위력"
+       "unit": "소모한 호흡 위력",
+       "crit": true
       }
      ]
     }
@@ -14167,7 +14170,8 @@
        "t": "reuse",
        "v": 1,
        "per": false,
-       "max": null
+       "max": null,
+       "crit": true
       }
      ]
     }
@@ -15061,7 +15065,8 @@
        "t": "reuse",
        "v": 1,
        "per": false,
-       "max": null
+       "max": null,
+       "crit": true
       }
      ]
     }
@@ -17228,7 +17233,8 @@
        "t": "reuse",
        "v": 1,
        "per": false,
-       "max": null
+       "max": null,
+       "crit": true
       }
      ]
     },

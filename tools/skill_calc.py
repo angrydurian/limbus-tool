@@ -136,7 +136,7 @@ def parse(text):
             e["crit"] = True  # 치명타일 때만
         if "마지막 코인" in text:
             e["last"] = True  # 마지막 코인에만
-        if e["t"] in ("extra", "flat") and re.match(r"\s*\[크리티컬", text):
+        if re.match(r"\s*\[크리티컬", text):  # 크리티컬 적중 시 효과는 치명타를 켰을 때만 (고점은 치명타 없음, 2026-12-10)
             e["crit"] = True
         if text.lstrip().startswith("[재사용"):
             e["reuse_only"] = True  # 재사용으로 때릴 때만
