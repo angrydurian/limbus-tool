@@ -185,6 +185,8 @@ def main():
                         par = next((p for p in reversed(fl[:i]) if not p.lstrip().startswith("-")), None)
                         if par:
                             r["ctx"] = par
+                    if re.search(r"타겟이 아군|아군을 (?:처치|사망)", r["cond"] + " " + (r.get("ctx") or "")):
+                        r["set"] = {"on": False, "n": 1}  # 아군을 때리거나 처치했을 때만 → 적 상대 고점에서는 끔
                     if "가중치보다 낮은" in f:  # 1인 기준: (공격 가중치 + 스킬의 가중치 증가 최대 − 1)번 (사용자 결정 2026-12-10)
                         r["wt"] = max(0, (s.get("w") or 1) + weight_inc(s) - 1)
                     for o in ovr:
