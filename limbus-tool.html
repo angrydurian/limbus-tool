@@ -2601,6 +2601,8 @@ function cDraw(){
   cGiftDraw(x);
   skills.forEach(sk=>{const si=x.skills.indexOf(sk),R=cRulesSum(x.id,si,sk),gh=[],a=cSkill(sk,mine,foe,true,cGiftApply(R,sk,x,gh),cIdLv(x)),z=cSkill(sk,mine,foe,false,R,cIdLv(x));
     const rules=SKILL_RULES[x.id]?.[si]||[],key=x.id+"#"+si;
+    /* 코인 재사용이 들어간 스킬은 재사용 없는 값도 함께 (사용자 요청 2026-12-10) */
+    const Rg=cGiftApply(R,sk,x),nr=Rg.reuse.some(v=>v>0)&&a.dmgHi!=null?cSkill(sk,mine,foe,true,Object.assign(JSON.parse(JSON.stringify(Rg)),{reuse:Rg.reuse.map(()=>0)}),cIdLv(x)):null;
     const tag=cClashTag(sk),noClash=tag&&tag.t==="no",defOnly=tag&&tag.t==="none";
     const clashCell=noClash?el("td",{class:"cno"},tag.l):defOnly?el("td",{},el("b",{class:"cbig"},a.lo+" ~ "+a.hi),diff(a.hi,z.hi,ri),el("span",{class:"csub"},"수비 위력 (합 아님)")):el("td",{},el("b",{class:"cbig"},a.clashLo+" ~ "+a.clashHi),diff(a.clashHi,z.clashHi,ri),a.lvClash?el("span",{class:"csub"},"레벨 보정 "+(a.lvClash>0?"+":"")+a.lvClash):"");
     const avgCell=noClash?el("td",{class:"cno"},"–"):defOnly?el("td",{},r1(a.avg),diff(a.avg,z.avg,r1)):el("td",{},r1(a.clashAvg),diff(a.clashAvg,z.clashAvg,r1));
@@ -2610,7 +2612,7 @@ function cDraw(){
           (cOpen[key]?"▾ ":"▸ ")+"조건 효과 "+rules.filter((r,ri)=>cRuleState(x.id,si,ri,r).on).length+"/"+rules.length+"개 적용"):"",
         gh.length?el("span",{class:"csub cgapp"},"기프트 "+[...new Set(gh.map(([gi])=>cG.list[gi].name))].join(", ")):""),
       clashCell,avgCell,
-      el("td",{},el("b",{class:"cbig"},ri(a.dmgHi)),diff(a.dmgHi,z.dmgHi,ri)),
+      el("td",{},el("b",{class:"cbig"},ri(a.dmgHi)),diff(a.dmgHi,z.dmgHi,ri),nr?el("span",{class:"csub"},"재사용 없이 "+ri(nr.dmgHi)):""),
       el("td",{},ri(a.dmgAvg),diff(a.dmgAvg,z.dmgAvg,ri))));
     if(rules.length&&cOpen[key])body.append(el("tr",{class:"crules"},el("td",{colspan:"5"},el("ul",{},...rules.map((r,ri)=>{const st=cRuleState(x.id,si,ri,r);
       const effTxt=r[3].map(e=>{const[t,v,per,mx,last,crit,unit,d2,ro]=e;
