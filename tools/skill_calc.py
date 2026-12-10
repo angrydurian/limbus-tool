@@ -172,6 +172,16 @@ def main():
                     if "확률" in f or "확률" in (r.get("ctx") or ""):
                         r["prob"] = True
                     rules.append(r)
+            # '충전 15 미만이면 10 소모해 +1' / '15 소모해 +2'처럼 둘 중 하나만 쓰는 효과 → '미만이면' 쪽은 꺼진 채 시작 (excl)
+            grp = collections.defaultdict(list)
+            for r in rules:
+                if len(r["eff"]) == 1 and "소모" in r["cond"] and not r["text"].lstrip().startswith("-"):
+                    grp[(str(r["src"]), r["eff"][0]["t"])].append(r)
+            for rs in grp.values():
+                if len(rs) > 1:
+                    for r in rs:
+                        if "미만이면" in r["cond"]:
+                            r["excl"] = True
             if rules:
                 out.setdefault(x["id"], {})[str(si)] = rules
     json.dump({"about": "딜 계산기용 스킬 조건 효과. tools/skill_calc.py가 만든다. 키: 인격 id → 스킬 순서(skills 배열 번호)", "rules": out},

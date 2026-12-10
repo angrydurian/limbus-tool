@@ -151,7 +151,8 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "excl": true
     },
     {
      "src": "fx",
@@ -5831,7 +5832,8 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "excl": true
     },
     {
      "src": "fx",
@@ -9310,7 +9312,8 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "excl": true
     },
     {
      "src": "fx",
@@ -18562,7 +18565,8 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "excl": true
     },
     {
      "src": "fx",
