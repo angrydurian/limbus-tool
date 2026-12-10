@@ -96,6 +96,7 @@ v2.0은 `egos` 컬렉션을 쓰므로, v2.0을 올릴 때 규칙을 아래처럼
 
 ```
 {id("e-..."), sinner, grade:"ZAYIN"|"TETH"|"HE"|"WAW"|"ALEPH", name, base(고유 여부),
+ release:"YYYY.MM.DD"(출시일, 2026-12-10 추가 — 111개 모두 채움, 기본·초기 E.G.O는 2023.02.27),
  cost:[[죄악, 개수], ...], sanity(정신력 소모), lv(공격 레벨),
  res:{분노..질투: "취약"|"약점"|"보통"|"견딤"|"내성"},   // v2.8 견딤(×0.75), v2.9 약점(×1.5) 추가
  awaken:{name, type(참격|관통|타격), sin, base, cp, w, coins, fx[], cf[]},
