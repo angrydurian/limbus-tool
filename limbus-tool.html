@@ -2481,7 +2481,7 @@ const SKILL_RULES={"c-muw7sqkf":{"2":[[3,0,"크리티컬",[["dmg",70,0,null,0,1,
 const CRT={power:"위력",coin:"코인 위력",clash:"합 위력",dmg:"피해량",lv:"공격 레벨",reuse:"코인 재사용",convert:"변환",extra:"추가 피해(코인 피해의)",flat:"추가 피해"};
 const cRule={}; /* cRule[인격id][스킬번호][규칙번호] = {on, n} */
 function cRulesZero(n){return {power:0,coin:0,coinAt:Array(n).fill(0),clash:0,dmg:0,dmgAt:Array(n).fill(0),dmgLast:0,lv:0,reuse:Array(n).fill(0),dmgReuse:Array(n).fill(0),convert:null,extraT:{},flat:0,flatAt:Array(n).fill(0)}}
-function cRuleDefault(r){const effs=r[3];const n=effs.reduce((m,e)=>e[2]&&e[3]!=null?Math.max(m,Math.ceil(Math.abs(e[3]/e[1]))):m,1);return {on:effs.every(e=>e[1]>0)&&!r[6],n}}
+function cRuleDefault(r){const effs=r[3];const n=effs.reduce((m,e)=>e[2]&&e[3]!=null?Math.max(m,Math.ceil(Math.abs(e[3]/e[1]))):m,1);return {on:effs.every(e=>e[1]>0)&&!r[6]&&!effs.some(e=>e[2]&&e[3]==null),n}} /* 최대값 없는 비례 효과는 기본 꺼짐 (사용자 결정 2026-12-10) */
 function cRuleState(id,si,ri,r){cRule[id]=cRule[id]||{};cRule[id][si]=cRule[id][si]||{};return cRule[id][si][ri]=cRule[id][si][ri]||cRuleDefault(r)}
 function cEffVal(e,n){const[,v,per,mx]=e;if(!per)return v;let x=v*n;if(mx!=null)x=v>0?Math.min(x,Math.abs(mx)):Math.max(x,-Math.abs(mx));return x}
 function cRulesSum(id,si,sk){const R=cRulesZero(sk.coins||1);(SKILL_RULES[id]?.[si]||[]).forEach((r,ri)=>{const st=cRuleState(id,si,ri,r);if(!st.on)return;
