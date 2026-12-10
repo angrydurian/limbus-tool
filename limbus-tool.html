@@ -2427,7 +2427,9 @@ function cBuffSum(pairs,vals){ /* 입력값 → 효과 합 */
     if(c.zero_coins!==undefined)o.zero_coins+=c.zero_coins*v});
   return o}
 
-function cSkill(sk,mine,foe,useBuffs,R){
+/* 적 레벨 기본값 = 인격 레벨(같은 레벨 기준, 사용자 결정 2026-12-10). 인격 레벨 = 방어 레벨 − 방어 레벨 보너스 */
+const cIdLv=x=>{const s=x&&x.stats;return s&&s.def!=null?s.def-(s.defBonus||0):null};
+function cSkill(sk,mine,foe,useBuffs,R,idLv){
   R=R||cRulesZero(sk.coins||1);
   const atk=CATK.has(sk.type)||CCOUNTER.has(sk.type),isDef=!CATK.has(sk.type);
   const b=useBuffs?mine:cBuffSum([],{}),f=useBuffs?foe:cBuffSum([],{});
@@ -2442,7 +2444,7 @@ function cSkill(sk,mine,foe,useBuffs,R){
     cpsC.push(cp);cps.push(i<b.zero_coins?0:cp+(R.coinAt[i]||0))}
   const pw=b.power_all+(isDef?b.power_defense:b.power_attack)+R.power+cvPow;
   const lv=(sk.lv||0)+b.atk_lv+R.lv;
-  const foeAtk=cS.foeAtk??sk.lv,foeDef=(cS.foeDef??sk.lv)+f.def_lv+(R.foeDef||0);
+  const same=idLv??sk.lv,foeAtk=cS.foeAtk??same,foeDef=(cS.foeDef??same)+f.def_lv+(R.foeDef||0);
   const lvClash=Math.trunc((lv-foeAtk)/3);
   const base=(sk.base||0)+pw;
   const hi=base+cpsC.reduce((a,c)=>a+Math.max(c,0),0),lo=base+cpsC.reduce((a,c)=>a+Math.min(c,0),0);
@@ -2575,7 +2577,7 @@ function renderCalc(){
           el("h4",{},"버프 (−를 넣으면 감소)"),
           el("div",{class:"cline"},...CMINE.map(([up,,lab])=>num(lab,()=>cS.buf[up],v=>cS.buf[up]=v)))),
         el("div",{class:"panel cbox"},el("h3",{},"적 조건"),
-          el("div",{class:"cline"},num("공격 레벨",()=>cS.foeAtk,v=>cS.foeAtk=v,{ph:"스킬과 같음"}),num("방어 레벨",()=>cS.foeDef,v=>cS.foeDef=v,{ph:"스킬과 같음"})),
+          el("div",{class:"cline"},num("공격 레벨",()=>cS.foeAtk,v=>cS.foeAtk=v,{ph:"내 인격 레벨"}),num("방어 레벨",()=>cS.foeDef,v=>cS.foeDef=v,{ph:"내 인격 레벨"})),
           el("div",{class:"cline"},...CFOE.map(([up,,lab])=>num(lab,()=>cS.foe[up],v=>cS.foe[up]=v))),
           el("h4",{},"내성"),
           el("div",{class:"cline"},...CPHYS.map(resSel)),
@@ -2597,7 +2599,7 @@ function cDraw(){
   const tb=el("table",{class:"ctab"},el("thead",{},el("tr",{},...["스킬","합 위력 (최저~최고)","합 기대값","피해 고점","피해 기대값"].map(t=>el("th",{},t)))));
   const body=el("tbody");
   cGiftDraw(x);
-  skills.forEach(sk=>{const si=x.skills.indexOf(sk),R=cRulesSum(x.id,si,sk),gh=[],a=cSkill(sk,mine,foe,true,cGiftApply(R,sk,x,gh)),z=cSkill(sk,mine,foe,false,R);
+  skills.forEach(sk=>{const si=x.skills.indexOf(sk),R=cRulesSum(x.id,si,sk),gh=[],a=cSkill(sk,mine,foe,true,cGiftApply(R,sk,x,gh),cIdLv(x)),z=cSkill(sk,mine,foe,false,R,cIdLv(x));
     const rules=SKILL_RULES[x.id]?.[si]||[],key=x.id+"#"+si;
     const tag=cClashTag(sk),noClash=tag&&tag.t==="no",defOnly=tag&&tag.t==="none";
     const clashCell=noClash?el("td",{class:"cno"},tag.l):defOnly?el("td",{},el("b",{class:"cbig"},a.lo+" ~ "+a.hi),diff(a.hi,z.hi,ri),el("span",{class:"csub"},"수비 위력 (합 아님)")):el("td",{},el("b",{class:"cbig"},a.clashLo+" ~ "+a.clashHi),diff(a.clashHi,z.clashHi,ri),a.lvClash?el("span",{class:"csub"},"레벨 보정 "+(a.lvClash>0?"+":"")+a.lvClash):"");
