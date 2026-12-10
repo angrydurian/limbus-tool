@@ -487,6 +487,7 @@ h1{cursor:pointer}
       <button role="tab" aria-selected="false" data-tab="own">내 보유</button>
       <button role="tab" aria-selected="false" data-tab="recs">추천 덱</button>
       <button role="tab" aria-selected="false" data-tab="gift">기프트</button>
+      <button role="tab" aria-selected="false" data-tab="calc">딜 계산기</button>
       <button role="tab" aria-selected="false" data-tab="admin" id="adminTab" class="hide">관리자</button>
     </nav>
   </header>
@@ -501,6 +502,7 @@ h1{cursor:pointer}
       <button class="hbtn" data-home="own"><span class="hen">COLLECTION</span><span class="ht">내 보유</span><span class="hd">가진 인격·E.G.O를 체크하고 동기화·해석 단계를 적어요. 편성할 때 보유한 것만 골라 볼 수 있어요.</span></button>
       <button class="hbtn" data-home="recs"><span class="hen">RECOMMENDED</span><span class="ht">추천 덱</span><span class="hd">관리자가 올린 추천 편성을 보고, 내 편성으로 불러오거나 게임 코드를 복사해요. 없는 인격·E.G.O도 알려 줘요.</span></button>
       <button class="hbtn" data-home="gift"><span class="hen">MIRROR DUNGEON · E.G.O GIFT</span><span class="ht">거울 던전 기프트 <small id="homeGiftCount"></small></span><span class="hd">E.G.O 기프트를 키워드·등급·팩으로 찾고, 효과와 조합식을 봐요.</span></button>
+      <button class="hbtn" data-home="calc"><span class="hen">DAMAGE · CLASH</span><span class="ht">딜 계산기 <small>시험판</small></span><span class="hd">인격을 고르고 버프·적 조건을 넣으면 스킬별 합 위력과 피해 고점이 얼마나 바뀌는지 봐요.</span></button>
       <button class="hbtn hide" id="homeAdmin" data-home="admin"><span class="hen">ADMIN</span><span class="ht">관리자</span><span class="hd">캡처를 데이터로 바꾸고 인격·E.G.O를 입력해요.</span></button>
     </div>
     <p class="note">스킬·패시브 설명의 키워드는 PC에서는 마우스를 올리면, 휴대폰에서는 누르면 설명이 떠요.</p>
@@ -583,6 +585,7 @@ h1{cursor:pointer}
 <section id="tab-own" class="hide"><div id="ownBody" style="margin-top:14px"></div></section>
 <section id="tab-recs" class="hide"><div id="recBody" style="margin-top:14px"></div></section>
 <section id="tab-gift" class="hide"><div id="giftBody"></div></section>
+<section id="tab-calc" class="hide"><div id="calcBody" style="margin-top:14px"></div></section>
 <section id="tab-admin" class="hide"><div class="side" id="adminBody" style="margin-top:18px;max-width:760px"></div></section>
 </div>
 <div class="sheet-bg" id="sheetBg"></div>
@@ -1958,17 +1961,18 @@ document.addEventListener("scroll",()=>{if(kwTipFor)hideKwTip()},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&kwTipFor)hideKwTip()});
 
 /* ---------- 홈 · 탭 ---------- */
-const TAB_NAME={build:"편성",data:"인격 데이터",own:"내 보유",recs:"추천 덱",gift:"거울 던전 기프트",admin:"관리자"};
+const TAB_NAME={build:"편성",data:"인격 데이터",own:"내 보유",recs:"추천 덱",gift:"거울 던전 기프트",calc:"딜 계산기",admin:"관리자"};
 function goTab(t){
   {let hb=$("#homeBar");if(!hb){hb=el("div",{class:"homebar",id:"homeBar"},el("button",{class:"btn ghost",onclick:()=>{goTab("home");window.scrollTo(0,0)}},"← 홈으로"),el("span",{class:"where"}));$("header.top").after(hb)}
    hb.classList.toggle("hide",t==="home");hb.querySelector(".where").textContent=TAB_NAME[t]||""}
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t?"true":"false"));
-  ["home","build","data","own","recs","gift","admin"].forEach(k=>$("#tab-"+k).classList.toggle("hide",k!==t));
+  ["home","build","data","own","recs","gift","calc","admin"].forEach(k=>$("#tab-"+k).classList.toggle("hide",k!==t));
   $("#v2notice").classList.toggle("hide",t!=="build");
   if(t==="admin")renderAdmin();
   if(t==="own"&&typeof renderOwn==="function")renderOwn();
   if(t==="recs"&&typeof renderRecs==="function")renderRecs();
   if(t==="gift"&&typeof renderGifts==="function")renderGifts();
+  if(t==="calc"&&typeof renderCalc==="function")renderCalc();
 }
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
 $("header.top h1").addEventListener("click",()=>goTab("home"));
@@ -2387,6 +2391,140 @@ function renderNews(){
   if(isNew)box.addEventListener("click",()=>{try{localStorage.setItem(SEEN_KEY,latest)}catch(e){}if(badge)badge.remove()},{once:true});
 }
 try{renderNews()}catch(e){console.error(e)}
+</script>
+
+<script>
+/* ================= 딜 계산기 시험판 (database 브랜치, 2026-12-10) =================
+   공식 (사용자 제공): 코인 피해 = (그 코인까지 쌓인 위력 + 고정 스킬 피해량)
+     × (1 + 물리 내성 증감 + 죄악 내성 증감 + 레벨 보정 + 치명타 0.2 + 합 횟수×0.03)
+     × (1 + 피해량 % 합) + 고정 피해량
+   레벨 보정 = (공격 레벨 − 방어 레벨) ÷ (|차이| + 25). 합 위력: 공격 레벨이 상대보다 3 높을 때마다 +1.
+   버프 규칙은 keywords/keywords.json의 calc (범용 22개)에서 만든 표. */
+const CALC_BUFFS={"공격 레벨 감소": {"atk_lv": -1}, "공격 레벨 증가": {"atk_lv": 1}, "공격 위력 감소": {"power": -1, "skills": "attack"}, "공격 위력 증가": {"power": 1, "skills": "attack"}, "더하기 코인 강화": {"plus_coin": 1}, "더하기 코인 약화": {"plus_coin": -1}, "마비": {"zero_coins": 1}, "방어 레벨 감소": {"def_lv": -1}, "방어 레벨 증가": {"def_lv": 1}, "보호": {"taken_pct": -10, "max": 10}, "빼기 코인 강화": {"minus_coin": -1}, "빼기 코인 약화": {"minus_coin": 1}, "수비 위력 감소": {"power": -1, "skills": "defense"}, "수비 위력 증가": {"power": 1, "skills": "defense"}, "약점 공격 시 피해 증가": {"dmg_pct": 1, "when": "weak"}, "위력 감소": {"power": -1, "skills": "all"}, "위력 증가": {"power": 1, "skills": "all"}, "취약": {"taken_pct": 10, "max": 10}, "피해량 감소": {"dmg_pct": -10, "max": 10}, "피해량 증가": {"dmg_pct": 10, "max": 10}, "합 위력 감소": {"clash": -1}, "합 위력 증가": {"clash": 1}};
+const CRES={"취약":1,"약점":0.5,"보통":0,"견딤":-0.25,"내성":-0.5};
+const CPHYS=["참격","관통","타격"],CATK=new Set(CPHYS),CCOUNTER=new Set(["반격","강화 반격"]);
+const CSLOT={S1:"스킬 1",S2:"스킬 2",S3:"스킬 3",DEF:"수비",S1x:"강화 스킬 1",S2x:"강화 스킬 2",S3x:"강화 스킬 3",DEF2:"강화 수비"};
+const CSLOT_ORDER=["S1","S1x","S2","S2x","S3","S3x","DEF","DEF2"];
+/* 입력 칸: 짝(증가/감소)은 한 칸으로, 음수면 감소 */
+const CMINE=[["위력 증가","위력 감소","위력"],["공격 위력 증가","공격 위력 감소","공격 위력"],["수비 위력 증가","수비 위력 감소","수비 위력"],
+  ["합 위력 증가","합 위력 감소","합 위력"],["더하기 코인 강화","더하기 코인 약화","더하기 코인 강화"],["빼기 코인 약화","빼기 코인 강화","빼기 코인 약화"],
+  ["공격 레벨 증가","공격 레벨 감소","공격 레벨"],["피해량 증가","피해량 감소","피해량 증가"],["마비",null,"마비"],["약점 공격 시 피해 증가",null,"약점 공격 시 피해"]];
+const CFOE=[["취약","보호","취약 (−는 보호)"],["방어 레벨 증가","방어 레벨 감소","방어 레벨 버프"]];
+const cS={id:null,sanity:45,crit:false,clash:0,foeAtk:null,foeDef:null,res:{},buf:{},foe:{},fixed:0};
+
+function cBuffSum(pairs,vals){ /* 입력값 → 효과 합 */
+  const o={power_all:0,power_attack:0,power_defense:0,clash:0,plus_coin:0,minus_coin:0,atk_lv:0,def_lv:0,dmg_pct:0,taken_pct:0,zero_coins:0,weak_pct:0};
+  pairs.forEach(([up,down])=>{let v=+vals[up]||0;if(!v)return;let name=up;if(v<0&&down){name=down;v=-v}else if(v<0)return;
+    const c=CALC_BUFFS[name];if(!c)return;if(c.max)v=Math.min(v,c.max);
+    if(c.power!==undefined)o["power_"+c.skills]+=c.power*v;
+    if(c.clash!==undefined)o.clash+=c.clash*v;
+    if(c.plus_coin!==undefined)o.plus_coin+=c.plus_coin*v;
+    if(c.minus_coin!==undefined)o.minus_coin+=c.minus_coin*v;
+    if(c.atk_lv!==undefined)o.atk_lv+=c.atk_lv*v;
+    if(c.def_lv!==undefined)o.def_lv+=c.def_lv*v;
+    if(c.dmg_pct!==undefined){if(c.when==="weak")o.weak_pct+=c.dmg_pct*v;else o.dmg_pct+=c.dmg_pct*v}
+    if(c.taken_pct!==undefined)o.taken_pct+=c.taken_pct*v;
+    if(c.zero_coins!==undefined)o.zero_coins+=c.zero_coins*v});
+  return o}
+
+function cSkill(sk,mine,foe,useBuffs){
+  const atk=CATK.has(sk.type)||CCOUNTER.has(sk.type),isDef=!CATK.has(sk.type);
+  const b=useBuffs?mine:cBuffSum([],{}),f=useBuffs?foe:cBuffSum([],{});
+  const n=sk.coins||1,cps=[];
+  for(let i=0;i<n;i++){let cp=sk.cp||0;
+    if(i<b.zero_coins)cp=0;else if(cp>=0)cp+=b.plus_coin;else cp=Math.min(0,cp+b.minus_coin);cps.push(cp)}
+  const pw=b.power_all+(isDef?b.power_defense:b.power_attack);
+  const lv=(sk.lv||0)+b.atk_lv;
+  const foeAtk=cS.foeAtk??sk.lv,foeDef=(cS.foeDef??sk.lv)+f.def_lv;
+  const lvClash=Math.trunc((lv-foeAtk)/3);
+  const base=(sk.base||0)+pw;
+  const hi=base+cps.reduce((a,c)=>a+Math.max(c,0),0),lo=base+cps.reduce((a,c)=>a+Math.min(c,0),0);
+  const p=Math.min(0.95,Math.max(0.05,0.5+cS.sanity/100));
+  const clashHi=hi+b.clash+lvClash,clashLo=lo+b.clash+lvClash,clashAvg=base+cps.reduce((a,c)=>a+c*p,0)+b.clash+lvClash;
+  let dmgHi=null,dmgAvg=null;
+  if(atk){
+    const d=lv-foeDef,lvAdj=d/(Math.abs(d)+25);
+    const phys=CPHYS.includes(sk.type)?(CRES[cS.res[sk.type]||"보통"]):0,sin=CRES[cS.res[sk.sin]||"보통"]||0;
+    const weak=(phys>0||sin>0)?b.weak_pct:0;
+    const m1=1+phys+sin+lvAdj+(cS.crit?0.2:0)+cS.clash*0.03;
+    const m2=1+(b.dmg_pct+f.taken_pct+weak)/100;
+    let acc=base,accE=base;dmgHi=0;dmgAvg=0;
+    cps.forEach(c=>{acc+=Math.max(c,0);accE+=c*p;dmgHi+=Math.max(0,acc+cS.fixed)*m1*m2;dmgAvg+=Math.max(0,accE+cS.fixed)*m1*m2});
+    dmgHi=Math.max(0,dmgHi);dmgAvg=Math.max(0,dmgAvg)}
+  return {lv,lvClash,clashHi,clashLo,clashAvg,dmgHi,dmgAvg}}
+
+function renderCalc(){
+  const box=$("#calcBody");if(!box)return;
+  if(!box.dataset.built){box.dataset.built="1";
+    const sinSel=el("select",{"aria-label":"수감자"},...SINNERS.map(n=>el("option",{value:n},n)));
+    const idSel=el("select",{"aria-label":"인격",id:"cId"});
+    const fillIds=()=>{const list=IDS.filter(x=>x.sinner===sinSel.value).sort((a,b)=>String(a.release||"").localeCompare(String(b.release||"")));
+      idSel.textContent="";list.forEach(x=>idSel.append(el("option",{value:x.id},"0".repeat(x.rarity||1)+" "+x.name)));cS.id=idSel.value;cDraw()};
+    sinSel.onchange=fillIds;idSel.onchange=()=>{cS.id=idSel.value;cDraw()};
+    const num=(label,get,set,opt={})=>{const i=el("input",{type:"number",value:get()??"",placeholder:opt.ph||"0",step:"1",min:opt.min??"",max:opt.max??"",
+      oninput:e=>{const v=e.target.value;set(v===""?null:+v);cDraw()}});return el("label",{class:"cin"},el("span",{},label),i)};
+    const resSel=k=>{const s=el("select",{"aria-label":"적 "+k+" 내성",onchange:e=>{cS.res[k]=e.target.value;cDraw()}},...Object.keys(CRES).map(r=>el("option",{value:r},r)));s.value="보통";return el("label",{class:"cin"},el("span",{},k),s)};
+    const sanity=el("input",{type:"range",min:"-45",max:"45",value:"45","aria-label":"정신력",oninput:e=>{cS.sanity=+e.target.value;sanOut.textContent=cS.sanity+" (앞면 "+Math.round(Math.min(95,Math.max(5,50+cS.sanity)))+"%)";cDraw()}});
+    const sanOut=el("b",{},"45 (앞면 95%)");
+    const crit=el("label",{class:"cchk"},el("input",{type:"checkbox",onchange:e=>{cS.crit=e.target.checked;cDraw()}}),el("span",{},"치명타 (+20%)"));
+    box.append(
+      el("div",{class:"panel cbox"},el("h3",{},"인격"),el("div",{class:"cline"},sinSel,idSel),
+        el("p",{class:"note"},"시험판이에요. 4동기화 기준이고, 스킬·패시브에 적힌 조건 효과(속도, 호흡 등)와 기프트 효과는 아직 계산에 안 들어가요.")),
+      el("div",{class:"cgrid"},
+        el("div",{class:"panel cbox"},el("h3",{},"내 조건"),
+          el("div",{class:"cline"},el("label",{class:"cin wide"},el("span",{},"정신력"),sanity,sanOut)),
+          el("div",{class:"cline"},crit,num("합 횟수",()=>cS.clash,v=>cS.clash=v||0,{min:0}),num("고정 피해량",()=>cS.fixed,v=>cS.fixed=v||0)),
+          el("h4",{},"버프 (−를 넣으면 감소)"),
+          el("div",{class:"cline"},...CMINE.map(([up,,lab])=>num(lab,()=>cS.buf[up],v=>cS.buf[up]=v)))),
+        el("div",{class:"panel cbox"},el("h3",{},"적 조건"),
+          el("div",{class:"cline"},num("공격 레벨",()=>cS.foeAtk,v=>cS.foeAtk=v,{ph:"스킬과 같음"}),num("방어 레벨",()=>cS.foeDef,v=>cS.foeDef=v,{ph:"스킬과 같음"})),
+          el("div",{class:"cline"},...CFOE.map(([up,,lab])=>num(lab,()=>cS.foe[up],v=>cS.foe[up]=v))),
+          el("h4",{},"내성"),
+          el("div",{class:"cline"},...CPHYS.map(resSel)),
+          el("div",{class:"cline"},...SINS.map(resSel)))),
+      el("div",{class:"panel cbox",id:"cOut"}));
+    const first=IDS[0];if(first){sinSel.value=first.sinner}
+    fillIds();return}
+  cDraw()}
+
+function cDraw(){
+  const out=$("#cOut");if(!out)return;out.textContent="";
+  const x=byId[cS.id];if(!x){out.append(el("p",{class:"note"},"인격을 골라 주세요."));return}
+  const mine=cBuffSum(CMINE,cS.buf),foe=cBuffSum(CFOE,cS.foe);
+  const r1=v=>v==null?"–":(Math.round(v*10)/10).toString(),ri=v=>v==null?"–":Math.round(v).toString();
+  const diff=(a,b,f)=>{if(a==null)return "";const d=a-b;if(Math.abs(d)<0.05)return "";return el("span",{class:d>0?"cup":"cdn"}," ("+(d>0?"+":"")+f(d)+")")};
+  const skills=[...(x.skills||[])].filter(s=>CSLOT[s.slot]).sort((a,b)=>CSLOT_ORDER.indexOf(a.slot)-CSLOT_ORDER.indexOf(b.slot));
+  out.append(el("h3",{},x.sinner+" · "+x.name),el("p",{class:"note"},"휴대폰에서는 표를 옆으로 밀면 피해 칸이 보여요. 괄호 안 숫자는 버프를 하나도 안 넣었을 때보다 얼마나 달라졌는지예요. 피해는 적 1명, 모든 코인 적중 기준."));
+  const tb=el("table",{class:"ctab"},el("thead",{},el("tr",{},...["스킬","합 위력 (최저~최고)","합 기대값","피해 고점","피해 기대값"].map(t=>el("th",{},t)))));
+  const body=el("tbody");
+  skills.forEach(sk=>{const a=cSkill(sk,mine,foe,true),z=cSkill(sk,mine,foe,false);
+    body.append(el("tr",{},
+      el("td",{class:"cname"},el("b",{},CSLOT[sk.slot]),el("span",{class:"csub"},sk.name),el("span",{class:"csub"},[sk.sin,sk.type,"Lv "+a.lv,"기본 "+sk.base+" / 코인 "+(sk.cp>=0?"+":"")+sk.cp+" ×"+sk.coins].join(" · "))),
+      el("td",{},el("b",{class:"cbig"},a.clashLo+" ~ "+a.clashHi),diff(a.clashHi,z.clashHi,ri),a.lvClash?el("span",{class:"csub"},"레벨 보정 "+(a.lvClash>0?"+":"")+a.lvClash):""),
+      el("td",{},r1(a.clashAvg),diff(a.clashAvg,z.clashAvg,r1)),
+      el("td",{},el("b",{class:"cbig"},ri(a.dmgHi)),diff(a.dmgHi,z.dmgHi,ri)),
+      el("td",{},ri(a.dmgAvg),diff(a.dmgAvg,z.dmgAvg,ri))))});
+  tb.append(body);out.append(el("div",{class:"cscroll"},tb));
+  out.append(el("p",{class:"note"},"가드·회피는 피해가 없어 '–'로 나와요. 반격은 물리 내성 없이 죄악 내성만 계산해요."))}
+
+(function(){const st=document.createElement("style");st.textContent=`
+#calcBody h3{margin:0 0 10px;font-size:16px}#calcBody h4{margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.cbox{padding:14px 16px;margin-bottom:14px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.cgrid .cbox{margin-bottom:0}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+.cline{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cin{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.cin input[type=number]{width:92px}.cin.wide{flex:1 1 100%;flex-direction:row;align-items:center;gap:10px}.cin.wide input{flex:1;min-width:0}
+.cin.wide b{color:var(--ink);font-size:13px;white-space:nowrap}
+.cchk{display:flex;align-items:center;gap:6px;font-size:13px}
+#calcBody select{max-width:100%}
+.cscroll{overflow-x:auto;margin-top:10px}
+.ctab{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ctab th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ctab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctab .cname b{display:block}.csub{display:block;font-size:11.5px;color:var(--muted)}
+.cbig{font-size:15px}.cup{color:#7fc97f;font-weight:600}.cdn{color:#e07a6a;font-weight:600}
+`;document.head.append(st)})();
 </script>
 
 </body>
