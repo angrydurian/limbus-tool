@@ -5,6 +5,7 @@
 ## 프로젝트
 - 본 프로그램은 단일 파일 `limbus-tool.html` (현재 v0.9). 2026-11-02 GitHub로 옮기면서 버전 번호를 v0.1부터 새로 시작했다(v0.1 = 이전 번호 v3.0). 문서에 나오는 v1.x~v3.0은 이전 번호다.
 - **버전을 올릴 때 순서 (2026-12-08)**: main에서 `python3 -I tools/release_notes.py v0.N` (홈 '업데이트 소식' 카드: 지난 버전과 데이터 비교 + 새 이벤트) → main 커밋·푸시 → 버전 브랜치에 main 받아 와 `embed_db.py`(필요하면 `embed_gifts.py`) → `build_site.py` → 테스트 → 올리기.
+- **인격·E.G.O만 넣을 때는 버전을 올리지 않는다 (2026-12-09 사용자 결정)**: main에 데이터를 넣고 `python3 -I tools/release_notes.py --info` → 홈 '업데이트 소식'에 버전 대신 '신규 인격 정보 · 날짜' 카드가 생긴다. 이어서 main에서 `embed_db.py` → `build_site.py` → 테스트 → 같은 링크에 올리기 → main 커밋(`신규 인격 정보: ...`). 버전 브랜치·PR은 쓰지 않는다(버전 브랜치는 나중에 main을 받아 오면 됨). 사이트 표시 v0.N은 그대로. 이 카드를 보여 주는 코드는 v0.10 PR에 있으니, 첫 '신규 인격 정보' 전에 그 PR을 main에 합친다(버전 표시는 안 바꿈).
 - **올릴 때는 `python3 -I tools/build_site.py`로 `build/`를 만들어 올린다 (2026-12-08)**: `file_path=build/index.html`, `files`에 도구가 출력한 `icons/*.js` 목록. 한 파일에 그림이 수백 개면 claude.ai가 검사를 못 해 조직 밖 사람에게 안 열리기 때문. 깃허브의 `limbus-tool.html`은 그림을 다 담은 한 파일로 둔다(`build/`는 올리지 않음). 올린 결과에 그림 관련 경고가 나오면 파일당 개수를 줄여(`build_site.py 30`) 다시 올린다.
 - 사이트는 claude.ai 아티팩트 공개 링크 `https://claude.ai/artifact/N4Ndtt57YxjetpMU7aSUJD` 하나로 운영한다. 새 링크를 만들지 않는다(데이터 저장소가 링크별로 따로 생김).
 - 런타임 기능(capabilities)은 그대로 유지한다:
