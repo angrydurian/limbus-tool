@@ -192,6 +192,11 @@ v2.0은 `egos` 컬렉션을 쓰므로, v2.0을 올릴 때 규칙을 아래처럼
 - 저장 형식은 v2.4와 같음(sin·count = 첫 번째, reqs = 전체). `reqs` 형식으로 붙여넣어도 그대로 받음
 - 10번 안내문·페이지 변환 지시문은 배열 형식을 기본으로 안내
 
+### GitHub Pages 짧은 주소 (2026-12-10, v0.10 브랜치)
+- 다른 사람에게 줄 주소: `https://angrydurian.github.io/limbus-tool/` (사용자 선택). 저장소 맨 위 `index.html`이 `limbus-tool.html`로 넘긴다(주소 뒤 `?`·`#`도 그대로). `.nojekyll`로 깃허브의 Jekyll 처리를 끔.
+- Pages는 사용자가 저장소 Settings → Pages에서 main / (root)로 켜야 한다(이 세션에서는 Pages 설정 API가 막힘).
+- 이 주소에는 저장 공간·관리자 기능이 없다(편성·보유는 각 기기에만 저장). main의 `limbus-tool.html`이 바뀌면 같이 바뀐다.
+
 ### 신규 인격 정보 카드 (2026-12-09, v0.10 브랜치)
 - 사용자 결정: 인격·E.G.O만 새로 넣을 때는 버전을 올리지 않는다. 홈 '업데이트 소식'에 버전 번호 대신 '신규 인격 정보'와 날짜가 붙은 카드를 넣는다.
 - `tools/release_notes.py --info [날짜]`: 지난 카드 뒤로 바뀐 인격·E.G.O(기프트·이벤트도 있으면 함께)를 비교해 카드 `{kind:"info", label:"신규 인격 정보", version:<지금 버전>, date}`를 맨 앞에 넣는다. 비교 기준(snapshot)의 버전은 그대로. 같은 날 다시 돌리면 그 카드를 다시 만든다. 이벤트의 release 표시는 `info-날짜`.
