@@ -100,7 +100,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "E.G.O 자원 획득량+",
@@ -128,7 +129,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "E.G.O 패시브",
@@ -138,7 +140,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "K사 앰플",
@@ -673,41 +676,67 @@
    "name": "공격 레벨 감소",
    "icon": "kw040.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 레벨 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "atk_lv": -1
+   }
   },
   {
    "name": "공격 레벨 증가",
    "icon": "kw041.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 레벨 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "atk_lv": 1
+   }
   },
   {
    "name": "공격 위력 감소",
    "icon": "kw042.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "attack"
+   }
   },
   {
    "name": "공격 위력 증가",
    "icon": "kw043.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "attack"
+   }
   },
   {
    "name": "공용 누적 소모 혈찬",
@@ -873,7 +902,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "광전",
@@ -941,6 +971,71 @@
     "지원 인격: 거미집 약지 제자 파우스트"
    ],
    "source": "source/ac382886-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "규칙: 공격 스킬 지정 금지",
+   "icon": "kw399.png",
+   "aliases": [],
+   "desc": [
+    "전투 시작 시 자신의 스킬 슬롯에서 가장 왼쪽의 공격 스킬로 지정한 적의 스킬이 공격 스킬이면, 아래 효과 발동 (메인 타겟 기준, 조력자 포함)",
+    "ㆍ테너리 규칙 위반 1 얻음",
+    "ㆍ이 효과 소멸",
+    "턴 종료 시 이 효과 소멸"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "규칙: 르누아르 지정 금지",
+   "icon": "kw398.png",
+   "aliases": [],
+   "desc": [
+    "전투 시작 시 자신의 스킬 슬롯에서 가장 왼쪽의 공격 스킬로 지정한 적이 르누아르 소속이면, 아래 효과 발동 (메인 타겟 기준, 조력자 포함)",
+    "ㆍ테너리 규칙 위반 1 얻음",
+    "ㆍ이 효과 소멸",
+    "턴 종료 시 이 효과 소멸"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "규칙: 수비 스킬 지정 금지",
+   "icon": "kw400.png",
+   "aliases": [],
+   "desc": [
+    "전투 시작 시 자신의 스킬 슬롯에서 가장 왼쪽의 공격 스킬로 지정한 적의 스킬이 수비 스킬이면, 아래 효과 발동 (메인 타겟 기준, 조력자 포함)",
+    "ㆍ테너리 규칙 위반 1 얻음",
+    "ㆍ이 효과 소멸",
+    "턴 종료 시 이 효과 소멸"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "규칙위반에의하는벌칙",
+   "icon": "kw402.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 5"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -1089,7 +1184,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "낫으로… 누군가처럼 공간을 따라 베어내야 할 때는…",
@@ -1340,21 +1436,33 @@
    "name": "더하기 코인 강화",
    "icon": "kw084.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "더하기 코인의 코인 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "plus_coin": 1
+   }
   },
   {
    "name": "더하기 코인 약화",
    "icon": "kw085.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "더하기 코인의 코인 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "plus_coin": -1
+   }
   },
   {
    "name": "데스페라도",
@@ -1395,7 +1503,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "두 가위",
@@ -1663,11 +1772,17 @@
    "name": "마비",
    "icon": "kw105.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수치만큼의 코인이 코인 위력 0으로 굴려짐"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "zero_coins": 1
+   }
   },
   {
    "name": "마지막 개조",
@@ -1779,6 +1894,21 @@
    "category": "고유"
   },
   {
+   "name": "맥동",
+   "icon": "kw404.png",
+   "aliases": [],
+   "desc": [
+    "특수 충전",
+    "횟수 최댓값: 20",
+    "충전 위력 및 횟수를 증가, 감소시키는 효과를 동일하게 적용받음",
+    "턴 종료 시 횟수 1 감소"
+   ],
+   "support": [],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "맺혀가는 응어리",
    "icon": "kw112.png",
    "aliases": [],
@@ -1850,6 +1980,23 @@
    ],
    "support": [],
    "source": "source/f1ca2ba7-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "무두질된 죄수",
+   "icon": "kw397.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 6",
+    "공격 레벨 -(수치 / 3) (소수점 올림)",
+    "방어 레벨 -(수치 / 2) (소수점 올림)",
+    "턴 종료 시 수치 1 감소"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -2009,21 +2156,33 @@
    "name": "방어 레벨 감소",
    "icon": "kw126.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "방어 레벨 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "def_lv": -1
+   }
   },
   {
    "name": "방어 레벨 증가",
    "icon": "kw127.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "방어 레벨 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "def_lv": 1
+   }
   },
   {
    "name": "방어 태세",
@@ -2101,6 +2260,21 @@
    "category": "고유"
   },
   {
+   "name": "보존",
+   "icon": "kw395.png",
+   "aliases": [],
+   "desc": [
+    "특수 충전",
+    "횟수 최댓값: 20",
+    "충전 위력 및 횟수를 증가, 감소시키는 효과를 동일하게 적용받음",
+    "턴 종료 시 횟수 1 감소"
+   ],
+   "support": [],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "보존 신역",
    "icon": "kw132.png",
    "aliases": [],
@@ -2126,11 +2300,19 @@
    "name": "보호",
    "icon": "kw133.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "받는 피해량 -(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "taken_pct": -10,
+    "max": 10
+   }
   },
   {
    "name": "복수 대상",
@@ -2294,7 +2476,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "분홍 꽃잎",
@@ -2391,6 +2574,21 @@
    "category": "고유"
   },
   {
+   "name": "붉은 결속",
+   "icon": "kw408.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 2",
+    "수치당 자신의 스킬 피해량 +5% (E.G.O 스킬 포함)"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "붉은 요람",
    "icon": "kw150.png",
    "aliases": [],
@@ -2464,21 +2662,33 @@
    "name": "빼기 코인 강화",
    "icon": "kw154.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "빼기 코인의 코인 위력 감소량 +수치 (위력이 더 낮아짐)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "minus_coin": -1
+   }
   },
   {
    "name": "빼기 코인 약화",
    "icon": "kw155.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "빼기 코인의 코인 위력 감소량 -수치 (위력이 덜 낮아짐)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "minus_coin": 1
+   }
   },
   {
    "name": "사냥 표적",
@@ -2673,7 +2883,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "세 번째 마탄",
@@ -2699,7 +2910,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "손도끼로 갈비뼈를 찍어 내릴 때는…",
@@ -2720,21 +2932,35 @@
    "name": "수비 위력 감소",
    "icon": "kw171.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수비 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "defense"
+   }
   },
   {
    "name": "수비 위력 증가",
    "icon": "kw172.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수비 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "defense"
+   }
   },
   {
    "name": "순간의 예지",
@@ -2767,6 +2993,21 @@
     "지원 인격: 로보토미 E.G.O::램프 그레고르"
    ],
    "source": "source/9ed30665-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "스티치",
+   "icon": "kw410.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 3",
+    "자신의 체력이 감소하면 최대 체력의 6% 회복하고 이 효과 수치 1 감소"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -2973,7 +3214,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "신체가 울리는 선율",
@@ -3050,6 +3292,20 @@
    ],
    "support": [],
    "source": "source/507307c3-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "안락의 푸른 실",
+   "icon": "kw407.png",
+   "aliases": [],
+   "desc": [
+    "자신의 체력을 회복할 때, 회복량만큼 이어진 실을 보유한 아군의 체력 회복 (최대 체력 초과값 포함)"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -3207,11 +3463,18 @@
    "name": "약점 공격 시 피해 증가",
    "icon": "kw202.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "약점 공격 시 피해량 +(수치 × 1)%"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": 1,
+    "when": "weak"
+   }
   },
   {
    "name": "약점 분석",
@@ -3241,7 +3504,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "얽혀버린 저주 부적",
@@ -3425,7 +3689,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "오버히트",
@@ -3528,6 +3793,20 @@
    "category": "고유"
   },
   {
+   "name": "욕망의 붉은 실",
+   "icon": "kw405.png",
+   "aliases": [],
+   "desc": [
+    "자신의 맥동 횟수 최대치를 초과하여 맥동 횟수를 얻었으면, 초과값만큼 이어진 실을 보유한 아군에게 충전 횟수를 부여 (턴당 최대 10)"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "우울",
    "icon": "kw223.png",
    "aliases": [],
@@ -3535,7 +3814,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "우제트의 눈 [선봉]",
@@ -3593,6 +3873,20 @@
    "category": "고유"
   },
   {
+   "name": "원망의 황금 실",
+   "icon": "kw406.png",
+   "aliases": [],
+   "desc": [
+    "이어진 실을 보유한 아군의 스킬 피해량 +(색욕 공명 수 × 5)% (최대 20%)"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "원한",
    "icon": "kw227.png",
    "aliases": [],
@@ -3641,7 +3935,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "월하청도",
@@ -3663,21 +3958,35 @@
    "name": "위력 감소",
    "icon": "kw232.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "모든 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "all"
+   }
   },
   {
    "name": "위력 증가",
    "icon": "kw233.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "모든 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "all"
+   }
   },
   {
    "name": "육체미",
@@ -3721,6 +4030,36 @@
    ],
    "support": [],
    "source": "source/042ddc57-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "이어진 실",
+   "icon": "kw409.png",
+   "aliases": [],
+   "desc": [
+    "부여한 캐릭터가 퇴각 또는 사망하거나, 다른 대상에게 이 효과를 부여하면 소멸"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "인격 충원",
+   "icon": "kw403.png",
+   "aliases": [],
+   "desc": [
+    "탄환 - 죄수에 적용되는 효과",
+    "탄환 - 죄수가 최대치가 될 때까지 필요한 만큼 자신의 보존 횟수를 소모하고, 소모한 보존 횟수 2당 탄환 - 죄수 1 얻음",
+    "자신의 보존 횟수가 2 미만이면, 이 효과 발동하지 않음"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -4140,7 +4479,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "전략적 휴식 복지 모드",
@@ -4748,7 +5088,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "집중 공격",
@@ -5029,7 +5370,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "체력 회복 증가",
@@ -5039,7 +5381,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "초근성",
@@ -5245,11 +5588,19 @@
    "name": "취약",
    "icon": "kw329.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "받는 피해량 +(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "taken_pct": 10,
+    "max": 10
+   }
   },
   {
    "name": "치명적인 상처",
@@ -5451,6 +5802,24 @@
    "category": "고유"
   },
   {
+   "name": "탄환 - 죄수",
+   "icon": "kw396.png",
+   "aliases": [],
+   "desc": [
+    "특수 탄환",
+    "최댓값: 6",
+    "소모하여 적중 시 소모한 수치만큼 메인 타겟에게 무두질된 죄수 부여",
+    "이 탄환은 인격 충원을 제외한 외부 효과로 얻거나, 값이 증가할 수 없음",
+    "수치가 0이 되어도 이 효과는 소멸하지 않음"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
+  },
+  {
    "name": "탈의실",
    "icon": "kw342.png",
    "aliases": [],
@@ -5509,7 +5878,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "탐식극(貪食棘)",
@@ -5526,6 +5896,24 @@
     "지원 기프트: 탐하는 가시"
    ],
    "source": "source/aefec0f9-image.png",
+   "checked": true,
+   "category": "고유"
+  },
+  {
+   "name": "테너리 규칙 위반",
+   "icon": "kw401.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 3",
+    "오트쿠튀르::르누아르 B3F 건조장 이상에게 기본 공격 스킬로 받는 피해량 +(수치 × 5)%",
+    "오트쿠튀르::르누아르 B3F 건조장 이상의 '퍼니싱 버니싱 피니싱' 스킬로 받는 피해량 +(수치 × 20)%",
+    "자신이 사망했으면, 다음 턴 시작 시 본체 최대 체력이 가장 높은 아군(부위)에게 이 효과를 부여함 (수치 유지, 대상 지정이 불가능한 아군은 부여 대상에서 제외, 다음 웨이브로 넘어가지 않음)",
+    "턴 시작 시 오트쿠튀르::르누아르 B3F 건조장 이상이 없으면, 이 효과 소멸"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르누아르 B3F 건조장 이상"
+   ],
+   "source": "사용자 캡처 2026-12-10",
    "checked": true,
    "category": "고유"
   },
@@ -5570,7 +5958,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "파쇄흔",
@@ -5624,7 +6013,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "페로몬",
@@ -5767,21 +6157,37 @@
    "name": "피해량 감소",
    "icon": "kw362.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "주는 피해량 -(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": -10,
+    "max": 10
+   }
   },
   {
    "name": "피해량 증가",
    "icon": "kw363.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "주는 피해량 +(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": 10,
+    "max": 10
+   }
   },
   {
    "name": "핏빛 가위날",
@@ -5853,27 +6259,40 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "합 위력 감소",
    "icon": "kw368.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "합 위력 -수치 (피해에는 영향 없음)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "clash": -1
+   }
   },
   {
    "name": "합 위력 증가",
    "icon": "kw369.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "합 위력 +수치 (피해에는 영향 없음)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "clash": 1
+   }
   },
   {
    "name": "해금",
@@ -5945,7 +6364,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "현혹",
@@ -6146,6 +6566,22 @@
    "source": null,
    "checked": false,
    "category": "기본"
+  },
+  {
+   "name": "황금 수의",
+   "icon": "kw411.png",
+   "aliases": [],
+   "desc": [
+    "최댓값: 1",
+    "방어 레벨 +3",
+    "이번 전투에서 처음으로 흐트러지면, 턴 종료 시 흐트러짐을 해제 (강제 흐트러짐 제외, 전투당 1회)"
+   ],
+   "support": [
+    "지원 인격: 오트쿠튀르::르루주 B2F 타래둥지 그레고르"
+   ],
+   "source": "사용자 캡처 2026-12-10",
+   "checked": true,
+   "category": "고유"
   },
   {
    "name": "후방 지원 배치",
