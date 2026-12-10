@@ -100,7 +100,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "E.G.O 자원 획득량+",
@@ -128,7 +129,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "E.G.O 패시브",
@@ -138,7 +140,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "K사 앰플",
@@ -673,41 +676,67 @@
    "name": "공격 레벨 감소",
    "icon": "kw040.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 레벨 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "atk_lv": -1
+   }
   },
   {
    "name": "공격 레벨 증가",
    "icon": "kw041.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 레벨 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "atk_lv": 1
+   }
   },
   {
    "name": "공격 위력 감소",
    "icon": "kw042.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "attack"
+   }
   },
   {
    "name": "공격 위력 증가",
    "icon": "kw043.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "attack"
+   }
   },
   {
    "name": "공용 누적 소모 혈찬",
@@ -873,7 +902,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "광전",
@@ -1154,7 +1184,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "낫으로… 누군가처럼 공간을 따라 베어내야 할 때는…",
@@ -1405,21 +1436,33 @@
    "name": "더하기 코인 강화",
    "icon": "kw084.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "더하기 코인의 코인 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "plus_coin": 1
+   }
   },
   {
    "name": "더하기 코인 약화",
    "icon": "kw085.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "더하기 코인의 코인 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "plus_coin": -1
+   }
   },
   {
    "name": "데스페라도",
@@ -1460,7 +1503,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "두 가위",
@@ -1728,11 +1772,17 @@
    "name": "마비",
    "icon": "kw105.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수치만큼의 코인이 코인 위력 0으로 굴려짐"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "zero_coins": 1
+   }
   },
   {
    "name": "마지막 개조",
@@ -2106,21 +2156,33 @@
    "name": "방어 레벨 감소",
    "icon": "kw126.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "방어 레벨 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "def_lv": -1
+   }
   },
   {
    "name": "방어 레벨 증가",
    "icon": "kw127.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "방어 레벨 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "def_lv": 1
+   }
   },
   {
    "name": "방어 태세",
@@ -2238,11 +2300,19 @@
    "name": "보호",
    "icon": "kw133.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "받는 피해량 -(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "taken_pct": -10,
+    "max": 10
+   }
   },
   {
    "name": "복수 대상",
@@ -2406,7 +2476,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "분홍 꽃잎",
@@ -2591,21 +2662,33 @@
    "name": "빼기 코인 강화",
    "icon": "kw154.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "빼기 코인의 코인 위력 감소량 +수치 (위력이 더 낮아짐)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "minus_coin": -1
+   }
   },
   {
    "name": "빼기 코인 약화",
    "icon": "kw155.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "빼기 코인의 코인 위력 감소량 -수치 (위력이 덜 낮아짐)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "minus_coin": 1
+   }
   },
   {
    "name": "사냥 표적",
@@ -2800,7 +2883,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "세 번째 마탄",
@@ -2826,7 +2910,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "손도끼로 갈비뼈를 찍어 내릴 때는…",
@@ -2847,21 +2932,35 @@
    "name": "수비 위력 감소",
    "icon": "kw171.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수비 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "defense"
+   }
   },
   {
    "name": "수비 위력 증가",
    "icon": "kw172.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "수비 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "defense"
+   }
   },
   {
    "name": "순간의 예지",
@@ -3115,7 +3214,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "신체가 울리는 선율",
@@ -3363,11 +3463,18 @@
    "name": "약점 공격 시 피해 증가",
    "icon": "kw202.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "약점 공격 시 피해량 +(수치 × 1)%"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": 1,
+    "when": "weak"
+   }
   },
   {
    "name": "약점 분석",
@@ -3397,7 +3504,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "얽혀버린 저주 부적",
@@ -3581,7 +3689,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "오버히트",
@@ -3705,7 +3814,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "우제트의 눈 [선봉]",
@@ -3825,7 +3935,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "월하청도",
@@ -3847,21 +3958,35 @@
    "name": "위력 감소",
    "icon": "kw232.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "모든 스킬의 최종 위력 -수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": -1,
+    "skills": "all"
+   }
   },
   {
    "name": "위력 증가",
    "icon": "kw233.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "모든 스킬의 최종 위력 +수치"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "power": 1,
+    "skills": "all"
+   }
   },
   {
    "name": "육체미",
@@ -4354,7 +4479,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "전략적 휴식 복지 모드",
@@ -4962,7 +5088,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "집중 공격",
@@ -5243,7 +5370,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "체력 회복 증가",
@@ -5253,7 +5381,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "초근성",
@@ -5459,11 +5588,19 @@
    "name": "취약",
    "icon": "kw329.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "받는 피해량 +(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "taken_pct": 10,
+    "max": 10
+   }
   },
   {
    "name": "치명적인 상처",
@@ -5741,7 +5878,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "제외"
   },
   {
    "name": "탐식극(貪食棘)",
@@ -5820,7 +5958,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "파쇄흔",
@@ -5874,7 +6013,8 @@
    "support": [],
    "source": "source/628d3d62-image.png",
    "checked": true,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "페로몬",
@@ -6017,21 +6157,37 @@
    "name": "피해량 감소",
    "icon": "kw362.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "주는 피해량 -(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": -10,
+    "max": 10
+   }
   },
   {
    "name": "피해량 증가",
    "icon": "kw363.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "주는 피해량 +(수치 × 10)%",
+    "최댓값: 10"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "dmg_pct": 10,
+    "max": 10
+   }
   },
   {
    "name": "핏빛 가위날",
@@ -6103,27 +6259,40 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "합 위력 감소",
    "icon": "kw368.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "합 위력 -수치 (피해에는 영향 없음)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "clash": -1
+   }
   },
   {
    "name": "합 위력 증가",
    "icon": "kw369.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "합 위력 +수치 (피해에는 영향 없음)"
+   ],
    "support": [],
-   "source": null,
+   "source": "사용자 확인 2026-12-10",
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "계산",
+   "calc": {
+    "clash": 1
+   }
   },
   {
    "name": "해금",
@@ -6195,7 +6364,8 @@
    "support": [],
    "source": null,
    "checked": false,
-   "category": "범용"
+   "category": "범용",
+   "calc_group": "표시"
   },
   {
    "name": "현혹",
