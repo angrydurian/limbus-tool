@@ -146,6 +146,20 @@ def parse(text):
     return effs, cond, None
 
 
+def weight_inc(s):
+    """스킬 문장에서 공격 가중치 증가 최대값 합 ('가중치 +1 (최대 2)', '+1/+2', '…만큼 공격 가중치 증가 (최대 2)')"""
+    tot = 0
+    for f in (s.get("fx") or []) + [g for c in s.get("cf") or [] for g in c.get("fx") or []]:
+        if "가중치보다" in f or "가중치 1당" in f:
+            continue
+        m = re.search(r"가중치\s*(?:\+\s*(\d+)(?:\s*/\s*\+\s*(\d+))?|(?:이|가|를)?\s*증가)", f)
+        if not m:
+            continue
+        mx = MAX.search(f[m.end():m.end() + 20])
+        tot += int(mx.group(1)) if mx else int(m.group(2) or m.group(1) or 0)
+    return tot
+
+
 def main():
     ids = json.load(open("data/db/identities.json", encoding="utf8"))["identities"]
     # 사용자가 정한 기본값: {sinner, name, slot, text(문장 일부), on, n, note}
@@ -171,8 +185,8 @@ def main():
                         par = next((p for p in reversed(fl[:i]) if not p.lstrip().startswith("-")), None)
                         if par:
                             r["ctx"] = par
-                    if "가중치보다 낮은" in f:  # 1인 기준: (공격 가중치 − 1)번 (사용자 결정 2026-12-10)
-                        r["wt"] = True
+                    if "가중치보다 낮은" in f:  # 1인 기준: (공격 가중치 + 스킬의 가중치 증가 최대 − 1)번 (사용자 결정 2026-12-10)
+                        r["wt"] = max(0, (s.get("w") or 1) + weight_inc(s) - 1)
                     for o in ovr:
                         if o["sinner"] == x["sinner"] and o["name"] == x["name"] and o["slot"] == s["slot"] and o["text"] in f:
                             r["set"] = {"on": o["on"], "n": o.get("n", 1)}
