@@ -3,7 +3,7 @@ data/db/identities.json의 스킬 fx·cf 문장에서 위력·피해 효과를 �
 사용 (저장소 맨 위에서): python3 -I tools/skill_calc.py   → 결과 개수와 결과 보고(data/calc/skill_rules_fail.md)
 효과 t: power(최종·기본·스킬 위력) / coin(코인 위력) / clash(합 위력) / dmg(피해량 %) / lv(공격 레벨)
         reuse(이 코인 v회 재사용) / convert(코인 위력 증가 1당 최종 위력 v, 피해량 dmg%로 바꿈)
-        extra(이 코인 최종 피해량의 v%만큼 추가 피해, dtype: 참격·관통·타격이면 그 내성을 따름) / flat(추가 피해 +v, 고정)
+        extra(이 코인 최종 피해량의 v%만큼 추가 피해, 물리 내성(dtype, 없으면 스킬 속성)·죄악 내성만 다시 적용) / flat(추가 피해 +v, 고정)
   v: 1회 값(부호 포함), per: 비례형('N당', '(…× N)', '…만큼'), max: (최대 M) — 고점은 비례형이면 max까지 적용
 규칙 하나: {src:'fx'|코인번호, i:문장 순서, text, cond(조건 글), eff:[…], ctx?(윗줄: '- …'로 시작하는 줄의 조건), prob?(확률 효과)}"""
 import json, re, collections

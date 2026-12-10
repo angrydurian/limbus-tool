@@ -2456,8 +2456,9 @@ function cSkill(sk,mine,foe,useBuffs,R){
     const m1=1+phys+sin+lvAdj+(cS.crit?0.2:0)+cS.clash*0.03;
     let acc=base,accE=base;dmgHi=0;dmgAvg=0;
     cps.forEach((c,i)=>{const m2=1+(b.dmg_pct+f.taken_pct+weak+R.dmg+cvDmg+(R.dmgAt[i]||0)+(i===n-1?R.dmgLast:0))/100;
-      /* 추가 피해: 이 코인 피해의 N% — 참격·관통·타격이 적혀 있으면 그 물리 내성으로 다시 계산 / 고정 +N */
-      const ex=Object.entries(R.extraT).reduce((s,[dt,a])=>s+(a[i]||0)/100*(dt?(m1-phys+CRES[cS.res[dt]||"보통"])/m1:1),1),fl=R.flat+(R.flatAt[i]||0);
+      /* 추가 피해 (사용자 확인 2026-12-10): 이 코인 최종 피해의 N%에 물리 내성(적힌 속성, 없으면 스킬 속성)과 죄악 내성만 한 번 더 적용.
+         고정 추가 피해(+N)는 내성 없음 */
+      const ex=Object.entries(R.extraT).reduce((s,[dt,a])=>s+(a[i]||0)/100*Math.max(0,1+(dt?CRES[cS.res[dt]||"보통"]:phys)+sin),1),fl=R.flat+(R.flatAt[i]||0);
       acc+=Math.max(c,0);accE+=c*p;dmgHi+=Math.max(0,acc+cS.fixed)*m1*m2*ex+fl;dmgAvg+=Math.max(0,accE+cS.fixed)*m1*m2*ex+fl;
       for(let k=0;k<(R.reuse[i]||0);k++){const m3=m2+(R.dmgReuse[i]||0)/100; /* 코인 재사용: 같은 코인을 한 번 더 굴려 때림 */
         acc+=Math.max(c,0);accE+=c*p;dmgHi+=Math.max(0,acc+cS.fixed)*m1*m3*ex+fl;dmgAvg+=Math.max(0,accE+cS.fixed)*m1*m3*ex+fl}});
