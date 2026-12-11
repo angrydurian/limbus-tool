@@ -5078,7 +5078,11 @@
        "per": true,
        "max": null
       }
-     ]
+     ],
+     "set": {
+      "on": true,
+      "n": 32
+     }
     },
     {
      "src": "fx",
