@@ -244,7 +244,7 @@ def main():
             pat = patch.get(x["sinner"] + "|" + x["name"], {})
             for p in pat.get("rules", []):  # 만든 규칙 고치기: 켜고 끄기, 횟수, 지난 턴 효과
                 for r in rules:
-                    if p["slot"] == s["slot"] and p["text"] in r["text"]:
+                    if (p["slot"] == s["slot"] or (":" in p["slot"] and slot_ok([p["slot"]], s))) and p["text"] in r["text"]:  # 'S3x:라 보라시테' = 이름으로
                         if "on" in p or "n" in p:
                             r["set"] = {"on": p.get("on", r.get("set", {}).get("on", True)), "n": p.get("n", r.get("set", {}).get("n", 1))}
                         if p.get("prev"):
