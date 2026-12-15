@@ -2126,7 +2126,6 @@ async function renderRecs(){
   box.textContent="";
   const seg=el("div",{class:"seg",role:"group","aria-label":"정렬"},...[["new","최신순"],["own","바로 쓸 수 있는 덱 먼저"]].map(([k,t])=>el("button",{class:"segb","aria-pressed":recView.sort===k?"true":"false",onclick:()=>{recView.sort=k;renderRecs()}},t)));
   box.append(el("div",{class:"rectop"},seg,cloud.admin&&cloud.db?el("button",{class:"btn",id:"recNew",onclick:()=>openRecForm(null)},"추천 덱 올리기"):null));
-  if(!cloud.db){box.append(el("p",{class:"empty"},"추천 덱은 로그인한 상태에서 볼 수 있어요."));return}
   if(!items.length){box.append(el("p",{class:"empty"},cloud.admin?"아직 올린 추천 덱이 없어요. '추천 덱 올리기'로 첫 덱을 올려 보세요.":"아직 올라온 추천 덱이 없어요."));return}
   items.forEach(({r,d,info})=>box.append(recCard(r,d,info)));
 }
