@@ -26426,7 +26426,105 @@
     }
    ]
   },
+  "c-muwqrtnb": {
+   "0": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "우울 공명 6: 공격 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "우울 공명 6: 공격 위력 증가 2",
+      "kind": "passive"
+     }
+    }
+   ],
+   "1": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "우울 공명 6: 공격 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "우울 공명 6: 공격 위력 증가 2",
+      "kind": "passive"
+     }
+    }
+   ],
+   "2": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "우울 공명 6: 공격 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "우울 공명 6: 공격 위력 증가 2",
+      "kind": "passive"
+     }
+    }
+   ]
+  },
   "c-muwqp42f": {
+   "1": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "체력 50% 미만: 1·2코인 추가 (4코인)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "addcoin",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "체력 50% 미만: 1·2코인 추가 (4코인)",
+      "kind": "passive"
+     }
+    }
+   ],
    "2": [
     {
      "src": "fx",
@@ -26477,6 +26575,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 대상 화상 → 타격 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 대상 화상 → 타격 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -26493,6 +26636,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 대상 화상 → 타격 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 대상 화상 → 타격 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -26509,10 +26697,150 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 대상 화상 → 타격 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 대상 화상 → 타격 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 대상 화상 → 타격 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 대상 화상 → 타격 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 더하기 코인 강화 1 (코인 위력 +1)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
   "c-muxdl4a3": {
+   "0": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 취약 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 취약 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 방어 레벨 감소 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 방어 레벨 감소 4",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
    "1": [
     {
      "src": "fx",
@@ -26527,6 +26855,52 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 취약 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 취약 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 방어 레벨 감소 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 방어 레벨 감소 4",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -26557,6 +26931,100 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 취약 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 취약 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 방어 레벨 감소 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 방어 레벨 감소 4",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 취약 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 취약 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴에 건 방어 레벨 감소 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴에 건 방어 레벨 감소 4",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -26623,6 +27091,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": 2,
+     "i": -1,
+     "text": "1코인 방어 레벨 감소 2 → 2코인",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "1코인 방어 레벨 감소 2 → 2코인",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -26751,6 +27241,29 @@
        "max": 30
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 참격 위력 증가 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 참격 위력 증가 4",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -26781,6 +27294,51 @@
        "max": 50
       }
      ]
+    },
+    {
+     "src": 2,
+     "i": -1,
+     "text": "1코인 참격 취약 1 → 2코인 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "1코인 참격 취약 1 → 2코인 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 참격 위력 증가 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 참격 위력 증가 4",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -26811,6 +27369,29 @@
        "max": 100
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 참격 위력 증가 4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 참격 위력 증가 4",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -26843,6 +27424,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 공격 레벨 증가 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 공격 레벨 증가 5",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -26889,6 +27515,120 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 공격 레벨 증가 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 공격 레벨 증가 5",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": 2,
+     "i": -1,
+     "text": "크리티컬 방어 레벨 감소 2 → 2코인",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -2,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "크리티컬 방어 레벨 감소 2 → 2코인",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": 3,
+     "i": -1,
+     "text": "크리티컬 방어 레벨 감소 4 → 이 코인",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "크리티컬 방어 레벨 감소 4 → 이 코인",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": 4,
+     "i": -1,
+     "text": "크리티컬 방어 레벨 감소 4 → 이 코인",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "foedef",
+       "v": -4,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "크리티컬 방어 레벨 감소 4 → 이 코인",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -26965,6 +27705,76 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 스킬 레벨이 적 공격 레벨보다 높음 → 합 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 공격 레벨 증가 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 공격 레벨 증가 5",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 공격 레벨 증가 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 공격 레벨 증가 5",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "4": [
@@ -26981,6 +27791,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 공격 레벨 증가 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 공격 레벨 증가 5",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -26999,6 +27832,72 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 공격 레벨 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 공격 레벨 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사기 저하·패닉 적 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사기 저하·패닉 적 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "짝패 송학: 기본 위력 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "짝패 송학: 기본 위력 +2",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -27015,6 +27914,72 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 공격 레벨 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 공격 레벨 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사기 저하·패닉 적 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사기 저하·패닉 적 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "짝패: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "짝패: 기본 위력 +1",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -27059,6 +28024,94 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 공격 레벨 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 공격 레벨 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사기 저하·패닉 적 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사기 저하·패닉 적 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "짝패: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "짝패: 기본 위력 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 피해량 +50%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 피해량 +50%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -27075,6 +28128,50 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 공격 레벨 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 공격 레벨 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사기 저하·패닉 적 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사기 저하·패닉 적 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "4": [
@@ -27122,6 +28219,72 @@
        "unit": "광【光】 위력 - 1"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 공격 레벨 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 공격 레벨 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사기 저하·패닉 적 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사기 저하·패닉 적 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "광 5: 피해량 +50%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "광 5: 피해량 +50%",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -27154,6 +28317,57 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 70
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 타격 피해량 증가 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 타격 피해량 증가 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -27199,6 +28413,79 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 70
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "질투 완전 공명: 공격 레벨 +3 더",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "질투 완전 공명: 공격 레벨 +3 더",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 타격 피해량 증가 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 타격 피해량 증가 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -27260,6 +28547,132 @@
        "unit": "질투 공명 수"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 70
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "질투 완전 공명: 공격 레벨 +3 더",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "질투 완전 공명: 공격 레벨 +3 더",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 타격 피해량 증가 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 타격 피해량 증가 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 70
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "중지 - 원한 15 (+20%), 강화 문신 10 (최종 위력 +2, 질투·타격 +50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 타격 피해량 증가 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 타격 피해량 증가 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -27320,6 +28733,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도깨비불 20: 참격 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도깨비불 20: 참격 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -27378,6 +28813,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도깨비불 20: 참격 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도깨비불 20: 참격 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -27438,6 +28895,28 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도깨비불 20: 참격 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도깨비불 20: 참격 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "4": [
@@ -27498,6 +28977,50 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도깨비불 20: 참격 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도깨비불 20: 참격 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": 2,
+     "i": -1,
+     "text": "1코인 참격 취약 1 → 2코인 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "1코인 참격 취약 1 → 2코인 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "5": [
@@ -27560,6 +29083,28 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도깨비불 20: 참격 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도깨비불 20: 참격 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -27592,6 +29137,28 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 맥동 횟수 10 미만 → 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 맥동 횟수 10 미만 → 합 +2",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -27664,6 +29231,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 맥동 횟수 10 미만 → 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 맥동 횟수 10 미만 → 합 +2",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -27736,6 +29325,74 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 맥동 횟수 10 미만 → 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 맥동 횟수 10 미만 → 합 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": 3,
+     "i": -1,
+     "text": "3코인 색욕 추가 피해 30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "extra",
+       "v": 30,
+       "dtype": "색욕"
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "3코인 색욕 추가 피해 30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S2로 건 색욕 취약 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S2로 건 색욕 취약 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -27766,6 +29423,75 @@
        "max": 40
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 맥동 횟수 10 미만 → 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 맥동 횟수 10 미만 → 합 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S2로 건 색욕 취약 1 (+10%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S2로 건 색욕 취약 1 (+10%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "4": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 맥동 횟수 10 미만 → 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 맥동 횟수 10 미만 → 합 +2",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -35812,6 +37538,18 @@
    "crit": true
   },
   "c-muwmecir": {
+   "crit": true
+  },
+  "c-muwqp42f": {
+   "crit": true
+  },
+  "c-muwqrphr": {
+   "crit": true
+  },
+  "c-muxdt2yw": {
+   "crit": true
+  },
+  "c-muxg6n59": {
    "crit": true
   }
  }
