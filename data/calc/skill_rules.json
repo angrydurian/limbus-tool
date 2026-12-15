@@ -42732,6 +42732,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S2: 공격 위력 증가 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S2: 공격 위력 증가 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -42748,6 +42771,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S2: 공격 위력 증가 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S2: 공격 위력 증가 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -42764,6 +42810,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S2: 공격 위력 증가 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S2: 공격 위력 증가 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -42940,6 +43009,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 처치: 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 처치: 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -42971,6 +43063,29 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 처치: 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 처치: 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -43002,6 +43117,77 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": 2,
+     "i": -1,
+     "text": "탄환 소모 적중: 부당 수익 4 소모 관통 추가 피해 100%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "extra",
+       "v": 100,
+       "dtype": "관통"
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "탄환 소모 적중: 부당 수익 4 소모 관통 추가 피해 100%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 처치: 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 처치: 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 처치: 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 처치: 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -43098,6 +43284,79 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 침잠 20: +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 40
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 침잠 20: +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -43128,6 +43387,79 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 침잠 20: +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 40
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 침잠 20: +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -43144,6 +43476,79 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "정신력 차이 25 이상: 피해량 증가 5 (+50%)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 침잠 20: +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 40
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 침잠 20: +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3 4코인: 더하기 코인 강화 1, 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -43178,6 +43583,28 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -43194,6 +43621,28 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -43255,6 +43704,28 @@
       }
      ],
      "ctx": "[사용시] 피로 물든 손을 10을 초과한 만큼 소모하여 아래 효과를 얻음"
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "피로 물든 손 Ⅲ: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -43273,6 +43744,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 화상+화상 횟수 30 이상: +60%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 화상+화상 횟수 30 이상: +60%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -43302,7 +43818,11 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "set": {
+      "on": false,
+      "n": 1
+     }
     },
     {
      "src": "fx",
@@ -43320,6 +43840,51 @@
      "rep": [
       1
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 화상+화상 횟수 30 이상: +60%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 화상+화상 횟수 30 이상: +60%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -43363,7 +43928,11 @@
        "per": true,
        "max": 50
       }
-     ]
+     ],
+     "set": {
+      "on": false,
+      "n": 1
+     }
     },
     {
      "src": "fx",
@@ -43392,7 +43961,11 @@
        "per": true,
        "max": 50
       }
-     ]
+     ],
+     "set": {
+      "on": false,
+      "n": 1
+     }
     },
     {
      "src": 3,
@@ -43408,6 +43981,98 @@
       }
      ],
      "ctx": "[적중시] 이 스킬에서 소모한 12구산 연료당 피해량 +2% (최대 50%)"
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 화상+화상 횟수 30 이상: +60%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 화상+화상 횟수 30 이상: +60%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 화상+화상 횟수 30 이상: +60%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 화상+화상 횟수 30 이상: +60%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 S3: 타격 피해량 증가 2 (+20%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -43426,6 +44091,28 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사완 3 + 대상 주살【독】: +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 15
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사완 3 + 대상 주살【독】: +15%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -43456,6 +44143,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사완 3 + 대상 주살【독】: +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 15
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사완 3 + 대상 주살【독】: +15%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -43471,7 +44180,11 @@
        "per": true,
        "max": 4
       }
-     ]
+     ],
+     "set": {
+      "on": false,
+      "n": 1
+     }
     },
     {
      "src": "fx",
@@ -43519,6 +44232,51 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사완 3 + 대상 주살【독】: +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 15
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사완 3 + 대상 주살【독】: +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 주살【독】 소모: 관통 피해량 증가 2 (+20%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 주살【독】 소모: 관통 피해량 증가 2 (+20%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -43553,6 +44311,29 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 처치: 관통 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 처치: 관통 위력 증가 2",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -43569,6 +44350,29 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 처치: 관통 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 처치: 관통 위력 증가 2",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -43585,6 +44389,29 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 처치: 관통 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 처치: 관통 위력 증가 2",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -43650,6 +44477,29 @@
      "rep": [
       1
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 처치: 관통 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 처치: 관통 위력 증가 2",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "5": [
@@ -43727,6 +44577,51 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사용 시 대상 방어 레벨 감소 5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 5
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사용 시 대상 방어 레벨 감소 5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 처치: 관통 위력 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 처치: 관통 위력 증가 2",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -43759,6 +44654,35 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -43819,6 +44743,35 @@
        "dtype": "타격"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -43868,7 +44821,10 @@
        "per": false,
        "max": null
       }
-     ]
+     ],
+     "meta": {
+      "prev": 1
+     }
     },
     {
      "src": 3,
@@ -43883,6 +44839,59 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": 3,
+     "i": -1,
+     "text": "이전 턴 현혹: 우울 추가 피해 80%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "extra",
+       "v": 80,
+       "dtype": "우울"
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 현혹: 우울 추가 피해 80%",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 현혹: 받는 피해 +10%, 더하기 코인 강화 1",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -43929,6 +44938,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 전하침 5: +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 전하침 5: +20%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -43973,6 +45027,51 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 전하침 5: +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 전하침 5: +20%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -44003,6 +45102,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -44087,6 +45208,51 @@
       }
      ],
      "ctx": "[사용시] 자신의 충전 횟수가 10 이상이면, 충전 횟수를 10 소모하여 기본 위력 +1, 코인 위력 +2"
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "E.G.O 장비 아군 3명 이상: 공격 레벨 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 전하침 5: +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 40
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 전하침 5: +40%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -44105,6 +45271,74 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "새벽불 20 이상: 코인 1개 추가",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "addcoin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "새벽불 20 이상: 코인 1개 추가",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 화상 거는 스킬 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 화상 거는 스킬 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -44121,6 +45355,74 @@
        "max": 4
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "새벽불 20 이상: 코인 1개 추가",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "addcoin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "새벽불 20 이상: 코인 1개 추가",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 화상 거는 스킬 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 화상 거는 스킬 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -44167,6 +45469,52 @@
       }
      ],
      "ctx": "[사용시] 새벽불이 20 이상이면, 다음 효과가 적용됨"
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 분노 스킬 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 분노 스킬 +25%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -44183,6 +45531,52 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 분노 스킬 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 분노 스킬 +25%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "4": [
@@ -44228,6 +45622,52 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 분노 스킬 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 분노 스킬 +25%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "5": [
@@ -44244,6 +45684,52 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 기본 위력 +1",
+      "kind": "passive",
+      "prev": 1
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "이전 턴 새벽맞이: 분노 스킬 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "이전 턴 새벽맞이: 분노 스킬 +25%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -44809,6 +46295,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -44853,6 +46361,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -44897,6 +46427,76 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
+    }
+   ],
+   "4": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ],
    "5": [
@@ -44913,6 +46513,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "S2·S3 전투 시작: 공격 레벨 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "S2·S3 전투 시작: 공격 레벨 +3",
+      "kind": "passive"
+     }
     }
    ]
   }
@@ -45051,6 +46673,12 @@
    }
   },
   "c-mwfxumcw": {
+   "crit": true
+  },
+  "c-mvg5v4nk": {
+   "crit": true
+  },
+  "c-mvgd0xo5": {
    "crit": true
   }
  }
