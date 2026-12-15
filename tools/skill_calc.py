@@ -5,7 +5,9 @@ data/db/identities.json의 스킬 fx·cf 문장에서 위력·피해 효과를 �
         reuse(이 코인 v회 재사용) / convert(코인 위력 증가 1당 최종 위력 v, 피해량 dmg%로 바꿈)
         extra(이 코인 최종 피해량의 v%만큼 추가 피해, 물리 내성(dtype, 없으면 스킬 속성)·죄악 내성만 다시 적용) / flat(추가 피해 +v, 고정)
   v: 1회 값(부호 포함), per: 비례형('N당', '(…× N)', '…만큼'), max: (최대 M) — 고점은 비례형이면 max까지 적용
-규칙 하나: {src:'fx'|코인번호, i:문장 순서, text, cond(조건 글), eff:[…], ctx?(윗줄: '- …'로 시작하는 줄의 조건), prob?(확률 효과)}"""
+규칙 하나: {src:'fx'|코인번호, i:문장 순서, text, cond(조건 글), eff:[…], ctx?(윗줄: '- …'로 시작하는 줄의 조건), prob?(확률 효과),
+          rep?(이 규칙이 '대신'하는 규칙 번호), meta?(손으로 넣은 효과: lab, kind, prev(지난 턴), tg(대상 수))}
+인격별 보정·패시브는 data/calc/calc_patch.json (2026-12-15). 사이트에 넣기: python3 -I tools/embed_calc.py"""
 import json, re, collections
 
 T = r"(최종 위력|기본 위력|스킬 위력|코인 위력|코인의 위력|합 위력|피해량|공격 레벨)"
@@ -51,6 +53,9 @@ def parse(text):
         if t == "dmg" and not pct:
             return None, None, "피해량 숫자에 %가 없음"
         v = num(n) * (1 if sign == "+" else -1)
+        tier = re.match(r"\s*/\s*\+?\s*(\d+(?:\.\d+)?)", text[m.end():])
+        if tier and re.search(r"\d+\s*/\s*\d+\s*이상", text[:m.start()]):  # '3/5 이상이면, 코인 위력 +1/+2' → 높은 단계 (2026-12-15)
+            v = num(tier.group(1)) * (1 if sign == "+" else -1)
         head = text[:m.start()]
         per = bool(re.search(r"(?<!해)(당|마다)(?![가-힣])", head[-40:]))  # '4당', '1% 당', '화상당', '5마다' ('해당'은 아님)
         mx = MAX.search(text[m.end():m.end() + 25])
@@ -140,6 +145,8 @@ def parse(text):
             e["crit"] = True
         if text.lstrip().startswith("[재사용"):
             e["reuse_only"] = True  # 재사용으로 때릴 때만
+        if e["t"] == "power" and re.search(r"이 코인의 (?:최종 )?위력", text):
+            e["coin_only"] = True  # 그 코인에만 (합 위력에는 안 들어감, 2026-12-15)
     cond = TAG.sub("", text[:first]).strip().rstrip(",").strip()
     if MANCH.search(text) or PAREN.search(text):
         cond = re.split(r"\(|[×xX*]", cond)[0].strip(" ,")
@@ -160,10 +167,23 @@ def weight_inc(s):
     return tot
 
 
+ATTACK = {"참격", "관통", "타격"}
+
+
+def slot_ok(sel, s):
+    """패치 효과를 넣을 스킬: 'all'(E.G.O 뺀 모든 스킬) / 'attack'(공격 스킬) / ['S1', 'S3x', …]"""
+    if sel == "all":
+        return True
+    if sel == "attack":
+        return s.get("type") in ATTACK
+    return s["slot"] in sel
+
+
 def main():
     ids = json.load(open("data/db/identities.json", encoding="utf8"))["identities"]
     # 사용자가 정한 기본값: {sinner, name, slot, text(문장 일부), on, n, note}
     ovr = json.load(open("data/calc/rule_overrides.json", encoding="utf8"))["rules"]
+    patch = json.load(open("data/calc/calc_patch.json", encoding="utf8"))["ids"]
     out, fails, n_hit, n_ok = {}, collections.defaultdict(list), 0, 0
     for x in ids:
         for si, s in enumerate(x.get("skills", [])):
@@ -194,6 +214,19 @@ def main():
                             r["set"] = {"on": o["on"], "n": o.get("n", 1)}
                     if "확률" in f or "확률" in (r.get("ctx") or ""):
                         r["prob"] = True
+                    if r.get("ctx") and re.search(r"(?<!해)(당|마다)[, ]", r["ctx"]):  # '…10당,' 다음 줄 '- 마지막 코인 1회 재사용 (스킬당 최대 2회)'
+                        for e in effs:
+                            k = REUSE_N.search(f)
+                            if e["t"] == "reuse" and k:
+                                e.update(per=True, v=1, max=int(k.group(1)))
+                    if "합 횟수" in r["cond"] and "set" not in r:  # 합 승리 시 합 횟수 비례 효과는 기본 꺼짐 (고점 기준 합 횟수 없음, 2026-12-11)
+                        mx = max([abs(e["max"] / e["v"]) for e in effs if e.get("per") and e.get("max") and e["v"]] or [1])
+                        r["set"] = {"on": False, "n": int(-(-mx // 1))}
+                    if "대신" in f and "부여하지 않" not in f:  # '- …이면, 대신 피해량 +60%' → 앞 효과와 둘 중 하나 (2026-12-15)
+                        ts = {e["t"] for e in effs}
+                        prev = [k for k, q in enumerate(rules) if str(q["src"]) == str(src) and {e["t"] for e in q["eff"]} & ts]
+                        if prev:
+                            r["rep"] = prev[-2:] if "두 효과" in f else prev[-1:]
                     rules.append(r)
             # '충전 15 미만이면 10 소모해 +1' / '15 소모해 +2'처럼 둘 중 하나만 쓰는 효과 → '미만이면' 쪽은 꺼진 채 시작 (excl)
             grp = collections.defaultdict(list)
@@ -205,9 +238,38 @@ def main():
                     for r in rs:
                         if "미만이면" in r["cond"]:
                             r["excl"] = True
+            pat = patch.get(x["sinner"] + "|" + x["name"], {})
+            for p in pat.get("rules", []):  # 만든 규칙 고치기: 켜고 끄기, 횟수, 지난 턴 효과
+                for r in rules:
+                    if p["slot"] == s["slot"] and p["text"] in r["text"]:
+                        if "on" in p or "n" in p:
+                            r["set"] = {"on": p.get("on", r.get("set", {}).get("on", True)), "n": p.get("n", r.get("set", {}).get("n", 1))}
+                        if p.get("prev"):
+                            r["meta"] = dict(r.get("meta", {}), prev=1)
+                        if "eff" in p:
+                            r["eff"] = p["eff"]
+            for p in pat.get("add", []):  # 데이터에 없는 효과·패시브 (손으로 넣음)
+                if slot_ok(p.get("slot", "all"), s):
+                    r = {"src": p.get("src", "fx"), "i": -1, "text": p["label"], "cond": "", "eff": [dict({"per": False, "max": None}, **e) for e in p["eff"]]}
+                    r["set"] = {"on": p.get("on", True), "n": p.get("n", 1)}  # 손으로 넣은 효과는 −값(적 레벨 감소 등)도 켜진 채 시작
+                    r["meta"] = {"lab": p["label"], "kind": p.get("kind", "passive")}
+                    if p.get("prev"):
+                        r["meta"]["prev"] = 1
+                    if p.get("tg"):
+                        r["meta"]["tg"] = p["tg"]  # 대상 수가 이만큼 이상일 때만
+                    rules.append(r)
             if rules:
                 out.setdefault(x["id"], {})[str(si)] = rules
-    json.dump({"about": "딜 계산기용 스킬 조건 효과. tools/skill_calc.py가 만든다. 키: 인격 id → 스킬 순서(skills 배열 번호)", "rules": out},
+    ids_out = {}
+    for x in ids:  # 인격별 설정: 치명타 기본값, 반격 공격 종류, 스킬 값 바꾸기
+        pat = patch.get(x["sinner"] + "|" + x["name"], {})
+        o = {k: pat[k] for k in ("crit", "counter", "skills", "note") if k in pat}
+        if o:
+            ids_out[x["id"]] = o
+    miss = [k for k in patch if not any(x["sinner"] + "|" + x["name"] == k for x in ids)]
+    if miss:
+        print("패치에 있는데 인격이 없음:", miss)
+    json.dump({"about": "딜 계산기용 스킬 조건 효과. tools/skill_calc.py가 만든다. 키: 인격 id → 스킬 순서(skills 배열 번호)", "rules": out, "ids": ids_out},
               open("data/calc/skill_rules.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
     with open("data/calc/skill_rules_fail.md", "w", encoding="utf8") as fp:
         fp.write(f"# 스킬 조건 효과 추출 결과\n\n위력·피해 관련 문장 {n_hit}개 중 계산에 넣음 {n_ok}개.\n\n")
