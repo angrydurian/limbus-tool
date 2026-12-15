@@ -136,6 +136,7 @@ input[type=checkbox].fi{flex:0 0 auto;width:18px;height:18px}
 .empty{color:var(--muted);font-size:13.5px;padding:4px 0}
 .decks{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .decks .line{display:flex;gap:6px}
+.tagsug{display:flex;flex-wrap:wrap;gap:4px}.tagsug button{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font:inherit;font-size:12.5px;background:var(--panel2);color:var(--ink);cursor:pointer}.tagsug button:first-child{border-color:var(--accent,#c9a35b)}
 .decks input,.decks select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:7px 9px;color:var(--ink);font:inherit;font-size:14px}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:7px 12px;font-size:13.5px;font-weight:500;white-space:nowrap}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
@@ -552,7 +553,8 @@ h1{cursor:pointer}
           <div class="panel">
             <h2>편성 저장</h2>
             <div class="decks">
-              <div class="line"><input id="deckName" placeholder="편성 이름" maxlength="30"><button class="btn" id="saveDeck">저장</button></div>
+              <div class="line"><input id="deckName" placeholder="편성 이름 (게임 태그 최대 10개)" maxlength="120" autocomplete="off"><button class="btn" id="saveDeck">저장</button></div>
+              <div class="tagsug hide" id="deckSug"></div>
               <div class="line"><select id="deckList" aria-label="저장한 편성"></select><button class="btn ghost" id="loadDeck">불러오기</button><button class="btn ghost" id="delDeck">삭제</button></div>
               <div class="msg" id="deckMsg">저장한 편성은 이 기기의 브라우저에만 남아요.</div>
             </div>
@@ -1040,7 +1042,42 @@ function applyDeck(d){
 function loadDeckKey(n){const d=n===PRESET_KEY?presetTest():readDecks()[n],m1=$("#deckMsg1");m1.classList.remove("hide");
   if(!d){$("#deckMsg").textContent=m1.textContent="불러올 편성을 고르세요.";return}
   applyDeck(d);$("#deckMsg").textContent=m1.textContent=`'${n===PRESET_KEY?"TEST":n}' 불러왔어요.`}
-$("#saveDeck").onclick=()=>{const n=$("#deckName").value.trim();if(!n){$("#deckMsg").textContent="편성 이름을 입력하세요.";return}if(n.toUpperCase()==="TEST"){$("#deckMsg").textContent="TEST는 기본 제공 편성 이름이라 다른 이름을 써주세요.";return}const d=readDecks();d[n]=deckSnapshot();$("#deckMsg").textContent=writeDecks(d)?`'${n}' 저장했어요.`:"이 브라우저에서는 저장할 수 없어요.";refreshDeckList();$("#deckList").value=n;$("#deckList1").value=n};
+/* v0.13: 편성 이름 = 게임 편성 태그(최대 10개). 자동완성 + 저장할 때 검사 */
+const DECK_TAG_MAX=10,DECK_TAGS=["참격","관통","타격","분노","색욕","나태","탐식","우울","오만","질투","화상","출혈","진동","파열","침잠","호흡","충전",
+  "스토리","거울 던전","거울 굴절 철도","경험치 채광","끈 채광","사영전투","발푸르기스의 밤","이벤트","연습",
+  "림버스 컴퍼니","로보토미 본사","H사","N사","R사","T사","W사","츠바이","시","생크","리우","세븐","제뱌찌","디에치","외우피","검계","흑운회","기술 해방 연합","워더링 하이츠","피쿼드호","혈귀",
+  "흑수","손가락","엄지","검지","중지","약지","소지","거미집","LCE","E.G.O 장비","탄환","버림","시지프","르루주","르누아르"];
+const tagKey=t=>t.replace(/\s+/g,"").toUpperCase(),DECK_TAGS_LONG=[...DECK_TAGS].sort((a,b)=>tagKey(b).length-tagKey(a).length);
+/* 이름을 앞에서부터 태그로 나눔. 띄어쓰기는 있어도 없어도 됨. 태그가 아닌 부분은 bad에 모음. end=마지막 태그가 끝난 자리 */
+function parseDeckName(s){const tags=[],bad=[],dup=[],over=[],spans=[];let i=0,run="",end=0;
+  const flush=()=>{if(run.trim())bad.push(run.trim());run=""};
+  while(i<s.length){if(/\s/.test(s[i])){flush();i++;continue}
+    let hit=null,j=0;
+    for(const t of DECK_TAGS_LONG){const k=tagKey(t);let a=i,b=0;while(b<k.length&&a<s.length){if(/\s/.test(s[a])){a++;continue}if(s[a].toUpperCase()!==k[b])break;a++;b++}
+      if(b===k.length){hit=t;j=a;break}}
+    if(hit){flush();spans.push(i);if(tags.includes(hit))dup.push(hit);else if(tags.length>=DECK_TAG_MAX)over.push(hit);else tags.push(hit);i=end=j}else{run+=s[i];i++}}
+  flush();return {tags,bad,dup,over,end,spans}}
+/* 자동완성: 지금 치는 부분(마지막 태그 뒤)으로 후보를 찾음. "시지"처럼 앞 글자가 짧은 태그("시")로 먼저 잡혀도 한두 태그 앞부터 다시 봄 */
+let deckSugFrom=0;
+function deckSugList(s){const p=parseDeckName(s),starts=/\s$/.test(s)?[p.end]:[...p.spans.slice(-2),p.end];
+  for(const st of starts){const frag=tagKey(s.slice(st));if(!frag)continue;const used=parseDeckName(s.slice(0,st)).tags;if(used.length>=DECK_TAG_MAX)return {from:st,list:[]};
+    const list=DECK_TAGS.filter(t=>!used.includes(t)&&tagKey(t).includes(frag)).sort((a,b)=>tagKey(b).startsWith(frag)-tagKey(a).startsWith(frag)).slice(0,12);
+    if(list.length)return {from:st,list}}
+  return {from:p.end,list:[]}}
+function deckSug(){const box=$("#deckSug"),r=deckSugList($("#deckName").value);box.textContent="";deckSugFrom=r.from;
+  r.list.forEach(t=>box.append(el("button",{type:"button",onmousedown:e=>e.preventDefault(),onclick:()=>pickDeckTag(t)},t)));
+  box.classList.toggle("hide",!r.list.length);return r.list}
+function pickDeckTag(t){const inp=$("#deckName"),head=inp.value.slice(0,deckSugFrom).trimEnd();inp.value=(head?head+" ":"")+t+" ";inp.focus();deckSug()}
+$("#deckName").addEventListener("input",deckSug);
+$("#deckName").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();setTimeout(()=>{const l=deckSug();if(l.length)pickDeckTag(l[0]);else $("#saveDeck").click()},0)});
+$("#saveDeck").onclick=()=>{const inp=$("#deckName"),raw=inp.value.trim();if(!raw){$("#deckMsg").textContent="편성 이름을 입력하세요.";return}
+  const p=parseDeckName(raw),n=p.tags.join(" "),notes=[];
+  if(p.bad.length)notes.push("사용할 수 없어서 뺐어요: "+p.bad.join(", "));
+  if(p.dup.length)notes.push("겹친 태그를 뺐어요: "+[...new Set(p.dup)].join(", "));
+  if(p.over.length)notes.push(`태그는 최대 ${DECK_TAG_MAX}개라 뺐어요: `+p.over.join(", "));
+  inp.value=n;deckSug();
+  if(!n){$("#deckMsg").textContent="편성 이름은 게임 편성 태그로만 지을 수 있어요. "+notes.join(" · ");return}
+  const d=readDecks();d[n]=deckSnapshot();$("#deckMsg").textContent=(writeDecks(d)?`'${n}' 저장했어요.`:"이 브라우저에서는 저장할 수 없어요.")+(notes.length?" "+notes.join(" · "):"");refreshDeckList();$("#deckList").value=n;$("#deckList1").value=n};
 $("#loadDeck").onclick=()=>loadDeckKey($("#deckList").value);
 $("#loadDeck1").onclick=()=>loadDeckKey($("#deckList1").value);
 $("#delDeck").onclick=()=>{const n=$("#deckList").value;if(n===PRESET_KEY){$("#deckMsg").textContent="TEST는 기본 제공 편성이라 삭제할 수 없어요.";return}const d=readDecks();if(!d[n])return;delete d[n];writeDecks(d);refreshDeckList();$("#deckMsg").textContent=`'${n}' 삭제했어요.`};
@@ -1086,11 +1123,11 @@ function refreshFilters(){
 }
 
 /* ---- 편성 저장: 로그인 상태면 기기 간 동기화 ---- */
-let deckCache=null,deckChain=Promise.resolve();
+let deckCache=null,deckChain=Promise.resolve(),deckReady=false; // v0.13: 계정 목록을 읽기 전에는 계정에 쓰지 않음
 function readDecks(){if(deckCache)return deckCache;try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
 function writeDecks(d){
   deckCache=d;let ok=false;try{localStorage.setItem(KEY,JSON.stringify(d));ok=true}catch(e){}
-  if(cloud.db&&cloud.uid){const ref=cloud.db.doc(`data/users/${cloud.uid}/decks`);deckChain=deckChain.then(()=>ref.set({decks:d})).catch(()=>{$("#deckMsg").textContent="동기화 저장에 실패했어요. 이 기기에는 남아 있어요."});ok=true}
+  if(cloud.db&&cloud.uid&&deckReady){const ref=cloud.db.doc(`data/users/${cloud.uid}/decks`);deckChain=deckChain.then(()=>ref.set({decks:d})).catch(()=>{$("#deckMsg").textContent="동기화 저장에 실패했어요. 이 기기에는 남아 있어요."});ok=true}
   return ok;
 }
 
@@ -1173,8 +1210,12 @@ function renderGhPanel(){
   if(db&&cloud.uid){
     $("#syncState").textContent="기기 간 동기화 켜짐";
     try{const snap=await db.doc(`data/users/${cloud.uid}/decks`).get();
-      if(snap.exists)deckCache=(snap.data()||{}).decks||{};
-      else{const local=readDecks();deckCache=local;if(Object.keys(local).length)await db.doc(`data/users/${cloud.uid}/decks`).set({decks:local})}
+      deckReady=true;
+      if(snap.exists){const cl=(snap.data()||{}).decks||{};
+        // v0.13: 연결 전에 저장한 편성이 있으면 계정 목록과 합쳐서 올림 (덮어써서 사라지던 문제)
+        if(deckCache){const merged={...cl,...deckCache};if(JSON.stringify(merged)!==JSON.stringify(cl))writeDecks(merged);else deckCache=merged}
+        else deckCache=cl}
+      else{const local=readDecks();deckCache=local;if(Object.keys(local).length)writeDecks(local)}
       refreshDeckList();
     }catch(e){$("#syncState").textContent="동기화 연결 실패 · 이 기기에만 저장"}
     if(typeof ownCloudInit==="function")ownCloudInit(); // v0.4: 보유 정보 동기화
