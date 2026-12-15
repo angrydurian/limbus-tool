@@ -4798,7 +4798,7 @@
        "t": "dmg",
        "v": 10,
        "per": true,
-       "max": 3
+       "max": 30
       }
      ]
     },
@@ -6065,7 +6065,7 @@
        "t": "clash",
        "v": 2,
        "per": true,
-       "max": 2
+       "max": 4
       }
      ],
      "ctx": "[사용시]"
@@ -6184,7 +6184,7 @@
        "t": "clash",
        "v": 2,
        "per": true,
-       "max": 2
+       "max": 4
       }
      ],
      "ctx": "[사용시]"
@@ -6343,6 +6343,50 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브 고귀한 결투: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브 고귀한 결투: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "결투 선포 1: 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "결투 선포 1: 합 위력 +1",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -6363,6 +6407,50 @@
      "set": {
       "on": false,
       "n": 10
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브 고귀한 결투: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브 고귀한 결투: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "결투 선포 1: 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "결투 선포 1: 합 위력 +1",
+      "kind": "passive"
      }
     }
    ],
@@ -6399,10 +6487,78 @@
       "on": false,
       "n": 10
      }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브 고귀한 결투: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브 고귀한 결투: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "결투 선포 1: 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "결투 선포 1: 합 위력 +1",
+      "kind": "passive"
+     }
     }
    ]
   },
   "c-muwgp0es": {
+   "0": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "앙갚음 대상: 코인 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "앙갚음 대상: 코인 위력 +1",
+      "kind": "passive"
+     }
+    }
+   ],
    "1": [
     {
      "src": "fx",
@@ -6418,6 +6574,73 @@
        "unit": "가장 높은 완전 공명 수/2"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "앙갚음 대상: 코인 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "앙갚음 대상: 코인 위력 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "질투 완전 공명: 공격 레벨 증가분의 50% 추가 (+3)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "질투 완전 공명: 공격 레벨 증가분의 50% 추가 (+3)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "원한 문신: 질투 피해량 증가 5 (+50%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 50
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "원한 문신: 질투 피해량 증가 5 (+50%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -6435,10 +6658,56 @@
        "unit": "가장 높은 완전 공명 수/2"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "앙갚음 대상: 코인 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "coin",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "앙갚음 대상: 코인 위력 +1",
+      "kind": "passive"
+     }
     }
    ]
   },
   "c-muwghztt": {
+   "0": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+      "kind": "passive"
+     }
+    }
+   ],
    "1": [
     {
      "src": "fx",
@@ -6453,6 +6722,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -6483,6 +6774,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -6499,6 +6812,28 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1 (수비 위력에 넣음)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "잘근잘근 냠냠: 도발치가 있으면 합 위력 +1 (수비 위력에 넣음)",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -6612,6 +6947,29 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "시간 대여 4: 다음 턴 합 위력 증가 3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "시간 대여 4: 다음 턴 합 위력 증가 3",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -6628,6 +6986,29 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "시간 대여 4: 다음 턴 합 위력 증가 3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "시간 대여 4: 다음 턴 합 위력 증가 3",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -6672,6 +7053,54 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "시간 대여 4: 다음 턴 합 위력 증가 3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "시간 대여 4: 다음 턴 합 위력 증가 3",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "시간 대여 4: 다음 턴 합 위력 증가 3 (수비 위력에 넣음)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "시간 대여 4: 다음 턴 합 위력 증가 3 (수비 위력에 넣음)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -6690,6 +7119,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -6734,6 +7208,51 @@
        "max": 75
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -6792,6 +7311,98 @@
        "max": 100
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "3": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "4": [
@@ -6808,6 +7419,51 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "5": [
@@ -6852,6 +7508,51 @@
        "max": 75
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "6": [
@@ -6910,6 +7611,98 @@
        "max": 100
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
+    }
+   ],
+   "7": [
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 6
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "경혈 30 (경혈 Ⅲ): 공격 레벨 +6",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "혈갑: 피해량 증가 3 (+30%)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "혈갑: 피해량 증가 3 (+30%)",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -6928,6 +7721,57 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "초염옥구: 크리티컬 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "초염옥구: 크리티컬 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -6944,6 +7788,57 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "초염옥구: 크리티컬 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "초염옥구: 크리티컬 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -6990,6 +7885,57 @@
        "crit": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      },
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "대상 점혈 3: 합 위력 +1, 기본 위력 +1",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "초염옥구: 크리티컬 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "초염옥구: 크리티컬 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -7038,6 +7984,73 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "1": [
@@ -7068,6 +8081,73 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "2": [
@@ -7127,6 +8207,73 @@
        "max": 4
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "마법소녀 등장! +15%, 매지컬 아르카나 3 +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "3": [
@@ -7143,6 +8290,51 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "4": [
@@ -7187,6 +8379,73 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "역번 폼: 매지컬 아르카나 +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 15
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "역번 폼: 매지컬 아르카나 +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "5": [
@@ -7231,6 +8490,73 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "역번 폼: 매지컬 아르카나 +15%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 15
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "역번 폼: 매지컬 아르카나 +15%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ],
    "6": [
@@ -7318,6 +8644,51 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "사랑/증오 5: 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "사랑/증오 5: 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "악당 표식: 돈키호테 공격에 받는 피해량 +10%",
+      "kind": "passive",
+      "prev": 1
+     }
     }
    ]
   },
@@ -7350,6 +8721,73 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "발파각쇄: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "발파각쇄: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "합 가능 수비와 합: 합 위력 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "합 가능 수비와 합: 합 위력 +3",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -7396,6 +8834,95 @@
        "dtype": "참격"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "발파각쇄: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "발파각쇄: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "합 가능 수비와 합: 합 위력 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "합 가능 수비와 합: 합 위력 +3",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -7449,12 +8976,101 @@
      "eff": [
       {
        "t": "extra",
-       "v": 25,
+       "v": 50,
        "per": false,
        "max": null,
        "dtype": "참격"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "발파각쇄: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "발파각쇄: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "합 가능 수비와 합: 합 위력 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "합 가능 수비와 합: 합 위력 +3",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 발각 3 → 수비 슬롯을 공격할 때 기본 스킬 마지막 코인 피해량 +30%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -7471,6 +9087,72 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "발파각쇄: 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "발파각쇄: 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "합 가능 수비와 합: 합 위력 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "합 가능 수비와 합: 합 위력 +3",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "파쇄흔: 탐식·우울 받는 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -7509,6 +9191,72 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -7539,6 +9287,72 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -7604,6 +9418,72 @@
        "max": 120
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -7623,9 +9503,75 @@
        "t": "dmg",
        "v": 15,
        "per": true,
-       "max": 3
+       "max": 45
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
     }
    ],
    "4": [
@@ -7656,6 +9602,94 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+      "kind": "passive"
+     }
     }
    ],
    "5": [
@@ -7686,6 +9720,94 @@
        "max": 2
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+      "kind": "passive"
+     }
     }
    ],
    "6": [
@@ -7733,9 +9855,97 @@
        "t": "dmg",
        "v": 40,
        "per": true,
-       "max": 3
+       "max": 120
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+      "kind": "passive"
+     }
     }
    ],
    "7": [
@@ -7752,6 +9962,94 @@
        "max": 3
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 4
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "해금 III·지령의 가호 9 (+3), 신(心)-대행 (+1): 공격 레벨 +4",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 60
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령의 가호 9 기본 스킬 +20%, 신(心)-대행 잃은 체력 80% +40%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "지령 대상: 받는 피해량 +10%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "지령 대상: 받는 피해량 +10%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "개화 E.G.O::대행 상태: 당연한 믿음 공격 레벨 +2",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -7794,6 +10092,95 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 합 +1",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 1
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 합 +1",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -7845,6 +10232,139 @@
        "last": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 합 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 합 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "flat",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -7896,6 +10416,161 @@
        "last": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 합 +3",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "clash",
+       "v": 3
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 합 +3",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "전투 시작: 공격 레벨 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "전투 시작: 공격 레벨 증가 2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "flat",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -7932,6 +10607,73 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+      "kind": "passive"
+     }
     }
    ],
    "4": [
@@ -7968,6 +10710,73 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
     }
    ],
    "5": [
@@ -8028,6 +10837,139 @@
        "last": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 위력 99: 마지막 코인 최종 위력 +5",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "power",
+       "v": 5,
+       "last": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 위력 99: 마지막 코인 최종 위력 +5",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 30
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "패시브: 보존 위력 5 → 기본 공격 스킬 메인 타겟 피해량 +30%",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 공격 레벨 +2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 공격 레벨 +2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "전투 시작: 공격 레벨 증가 2",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "lv",
+       "v": 2
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "전투 시작: 공격 레벨 증가 2",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "flat",
+       "v": 10
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "약속된 못 진동 폭발 나태 피해 (최대 10)",
+      "kind": "passive"
+     }
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "taken",
+       "v": 20
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "보존 신역: 약속된 못을 거는 스킬 받는 피해량 +20%",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -8077,6 +11019,29 @@
       }
      ],
      "ctx": "연 : 쐐기 사무소 해결사 싱클레어의 스킬과 공명 시 아래 효과 발동 (턴당 1회)"
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+      "kind": "passive"
+     }
     }
    ],
    "1": [
@@ -8108,6 +11073,29 @@
        "coin_only": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+      "kind": "passive"
+     }
     }
    ],
    "2": [
@@ -8183,6 +11171,29 @@
        "coin_only": true
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+      "kind": "passive"
+     }
     }
    ],
    "3": [
@@ -8199,6 +11210,29 @@
        "max": null
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+      "kind": "passive"
+     }
     }
    ],
    "4": [
@@ -8288,7 +11322,11 @@
        "max": 80,
        "unit": null
       }
-     ]
+     ],
+     "set": {
+      "on": true,
+      "n": 40
+     }
     },
     {
      "src": 3,
@@ -8334,6 +11372,29 @@
        "unit": "대상의 쐐기 - 싱클레어"
       }
      ]
+    },
+    {
+     "src": "fx",
+     "i": -1,
+     "text": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+     "cond": "",
+     "eff": [
+      {
+       "per": false,
+       "max": null,
+       "t": "dmg",
+       "v": 25,
+       "crit": true
+      }
+     ],
+     "set": {
+      "on": true,
+      "n": 1
+     },
+     "meta": {
+      "lab": "도시의 사냥꾼 (호흡 99): 크리티컬 피해량 +25%",
+      "kind": "passive"
+     }
     }
    ]
   },
@@ -10296,7 +13357,7 @@
        "t": "dmg",
        "v": 20,
        "per": true,
-       "max": 3
+       "max": 60
       }
      ]
     },
@@ -22146,7 +25207,7 @@
        "t": "dmg",
        "v": 10,
        "per": true,
-       "max": 3
+       "max": 100
       }
      ]
     },
@@ -25106,6 +28167,21 @@
    "crit": true
   },
   "c-muwfz47y": {
+   "crit": true
+  },
+  "c-muwgb1te": {
+   "crit": true
+  },
+  "c-muwgjtz3": {
+   "crit": true
+  },
+  "c-muwgxu35": {
+   "crit": true
+  },
+  "c-muwhkh1m": {
+   "crit": true
+  },
+  "c-mwfx6kdw": {
    "crit": true
   }
  }

@@ -134,6 +134,9 @@ def parse(text):
                 if "(" in seg and ")" not in seg:
                     drop.add(a)
     effs = [e for k, e in enumerate(effs) if k not in drop]
+    each = re.search(r"각각 최대\s*(\d+(?:\.\d+)?)\s*%?\s*,\s*(?:최대\s*)?(\d+(?:\.\d+)?)\s*%?", text)
+    if each and len(effs) == 2:  # '(각각 최대 3, 최대 45%)' → 앞 효과 3, 뒤 효과 45 (2026-12-15)
+        effs[0]["max"], effs[1]["max"] = num(each.group(1)), num(each.group(2))
     first = min(e["_at"] for e in effs)
     for e in effs:
         e.pop("_at", None)
