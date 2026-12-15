@@ -2,6 +2,17 @@
  "about": "홈 '업데이트 소식' 원본. tools/release_notes.py가 만든다. snapshot은 비교용",
  "releases": [
   {
+   "version": "v0.10",
+   "date": "2026-12-15",
+   "identities": {},
+   "egos": {},
+   "gifts": {},
+   "events": [],
+   "features": [
+    "딜 계산기 (시험판): 인격을 고르면 스킬별 합 위력과 피해 고점을 보여 줘요. 버프·적 조건·이전 턴 효과를 켜고 끄며 바꿔 볼 수 있어요."
+   ]
+  },
+  {
    "version": "v0.9",
    "date": "2026-12-14",
    "kind": "info",
@@ -226,7 +237,7 @@
   }
  ],
  "snapshot": {
-  "version": "v0.9",
+  "version": "v0.10",
   "identities": {
    "c-muw7sqkf": "4931188db3|이상|검계 살수",
    "c-muoseicp": "c8b87b624d|이상|남부 세븐 협회 6과",
@@ -1081,7 +1092,7 @@
    "c-muwltmoh": "44798a2505|홍루|R사 제 4무리 순록팀",
    "c-muwlwfkw": "6e5f8f1552|홍루|홍원 군주",
    "c-muwlzt8y": "3a3e9c3b44|홍루|거미집 약지 아비",
-   "c-muwm0kh7": "4fd6b94c83|홍루|S사 추노꾼",
+   "c-muwm0kh7": "b08978034d|홍루|S사 추노꾼",
    "c-muwm13xb": "41341f1440|홍루|동부 생크 협회 3과",
    "c-mvyhmscg": "ff2c545215|홍루|오트쿠튀르::르누아르 3F 방송실",
    "c-mvywrz6v": "0c4a1c359d|히스클리프|R사 제 4무리 토끼팀",
@@ -1176,8 +1187,10 @@
    "c-mvgde8mj": "35f33793c1|그레고르|로보토미 E.G.O::램프",
    "c-mvyx6ssp": "0054442985|그레고르|LCE E.G.O::AEDD",
    "c-mvgdlo9i": "045d612593|그레고르|새벽 사무소 대표",
-   "c-mxgtwlbi": "c026ab55f1|이상|오트쿠튀르::르누아르 B3F 건조장",
-   "c-mxgtwlbk": "055de1df5b|그레고르|오트쿠튀르::르루주 B2F 타래둥지"
+   "c-mxgtwlbi": "ad91a77344|이상|오트쿠튀르::르누아르 B3F 건조장",
+   "c-mxgtwlbk": "055de1df5b|그레고르|오트쿠튀르::르루주 B2F 타래둥지",
+   "c-mxmixg40": "05549bae90|뫼르소|흑수 - 사 필두",
+   "c-mxmixg42": "c95ca882e4|싱클레어|취수야객"
   },
   "egos": {
    "e-mvokgie8": "bc4697d6ec|이상|오감도",
@@ -1295,7 +1308,8 @@
    "e-mxgt7njk": "cba31656ad|료슈|적안(開)",
    "e-mxgt7njl": "e163db225c|홍루|눈물로 벼려낸 검",
    "e-mxgt7njn": "c44be59ae3|히스클리프|홀리데이",
-   "e-mxgt7njo": "c5754e7743|싱클레어|9장 2절"
+   "e-mxgt7njo": "c5754e7743|싱클레어|9장 2절",
+   "e-mxmk6x58": "4db0b95401|이스마엘|오혈읍루"
   },
   "gifts": {
    "가시밭길": "7f7b56d993",
