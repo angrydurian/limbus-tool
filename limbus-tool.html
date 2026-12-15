@@ -1086,11 +1086,11 @@ function refreshFilters(){
 }
 
 /* ---- 편성 저장: 로그인 상태면 기기 간 동기화 ---- */
-let deckCache=null,deckChain=Promise.resolve();
+let deckCache=null,deckChain=Promise.resolve(),deckReady=false; // v0.13: 계정 목록을 읽기 전에는 계정에 쓰지 않음
 function readDecks(){if(deckCache)return deckCache;try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
 function writeDecks(d){
   deckCache=d;let ok=false;try{localStorage.setItem(KEY,JSON.stringify(d));ok=true}catch(e){}
-  if(cloud.db&&cloud.uid){const ref=cloud.db.doc(`data/users/${cloud.uid}/decks`);deckChain=deckChain.then(()=>ref.set({decks:d})).catch(()=>{$("#deckMsg").textContent="동기화 저장에 실패했어요. 이 기기에는 남아 있어요."});ok=true}
+  if(cloud.db&&cloud.uid&&deckReady){const ref=cloud.db.doc(`data/users/${cloud.uid}/decks`);deckChain=deckChain.then(()=>ref.set({decks:d})).catch(()=>{$("#deckMsg").textContent="동기화 저장에 실패했어요. 이 기기에는 남아 있어요."});ok=true}
   return ok;
 }
 
@@ -1173,8 +1173,12 @@ function renderGhPanel(){
   if(db&&cloud.uid){
     $("#syncState").textContent="기기 간 동기화 켜짐";
     try{const snap=await db.doc(`data/users/${cloud.uid}/decks`).get();
-      if(snap.exists)deckCache=(snap.data()||{}).decks||{};
-      else{const local=readDecks();deckCache=local;if(Object.keys(local).length)await db.doc(`data/users/${cloud.uid}/decks`).set({decks:local})}
+      deckReady=true;
+      if(snap.exists){const cl=(snap.data()||{}).decks||{};
+        // v0.13: 연결 전에 저장한 편성이 있으면 계정 목록과 합쳐서 올림 (덮어써서 사라지던 문제)
+        if(deckCache){const merged={...cl,...deckCache};if(JSON.stringify(merged)!==JSON.stringify(cl))writeDecks(merged);else deckCache=merged}
+        else deckCache=cl}
+      else{const local=readDecks();deckCache=local;if(Object.keys(local).length)writeDecks(local)}
       refreshDeckList();
     }catch(e){$("#syncState").textContent="동기화 연결 실패 · 이 기기에만 저장"}
     if(typeof ownCloudInit==="function")ownCloudInit(); // v0.4: 보유 정보 동기화
