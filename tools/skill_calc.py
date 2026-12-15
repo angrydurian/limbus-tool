@@ -171,12 +171,12 @@ ATTACK = {"참격", "관통", "타격"}
 
 
 def slot_ok(sel, s):
-    """패치 효과를 넣을 스킬: 'all'(E.G.O 뺀 모든 스킬) / 'attack'(공격 스킬) / ['S1', 'S3x', …]"""
+    """패치 효과를 넣을 스킬: 'all'(E.G.O 뺀 모든 스킬) / 'attack'(공격 스킬) / ['S1', 'S3x', 'DEF2:이름 앞부분', …]"""
     if sel == "all":
         return True
     if sel == "attack":
         return s.get("type") in ATTACK
-    return s["slot"] in sel
+    return any(s["slot"] == k or (":" in k and k.split(":")[0] == s["slot"] and s.get("name", "").startswith(k.split(":", 1)[1])) for k in sel)  # 'DEF2:반달리즘' = 슬롯이 같은 스킬 중 이름으로
 
 
 def main():
