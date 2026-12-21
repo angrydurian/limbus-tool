@@ -137,10 +137,12 @@
    "name": "E.G.O 패시브",
    "icon": "kw007.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "현재 적용 중인 E.G.O 패시브"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "제외"
   },
