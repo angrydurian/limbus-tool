@@ -5773,10 +5773,13 @@
    "name": "침잠",
    "icon": "kw331.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "공격 스킬로 피격 시, 효과 위력만큼 고정 정신력 피해를 받음 (정신력이 없는 대상에게는 우울 속성 피해로 적용됨)",
+    "피격 후 횟수 1 감소"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "기본"
   },
   {
