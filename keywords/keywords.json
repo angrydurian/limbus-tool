@@ -1538,10 +1538,12 @@
    "name": "도발치",
    "icon": "kw088.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "집중 전투에서 도발치가 높은 슬롯일수록 적에게 공격받을 확률 증가함"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "표시"
   },
