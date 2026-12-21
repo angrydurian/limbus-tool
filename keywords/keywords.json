@@ -6595,10 +6595,12 @@
    "name": "행동 불가",
    "icon": "kw374.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "1턴 동안 행동하지 않음"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "표시"
   },
