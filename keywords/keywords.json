@@ -5705,10 +5705,14 @@
    "name": "충전",
    "icon": "kw327.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "소모 시 특정 스킬의 위력이 상승함",
+    "횟수를 최대 20까지 얻을 수 있음",
+    "턴 종료 시 횟수 1 감소"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "기본"
   },
   {
