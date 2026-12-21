@@ -126,10 +126,13 @@
    "name": "E.G.O 침식",
    "icon": "kw006.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "이번 턴 동안 명령 불가",
+    "E.G.O 침식 스킬만 사용 가능"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "제외"
   },
