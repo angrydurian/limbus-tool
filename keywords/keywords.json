@@ -2989,10 +2989,12 @@
    "name": "속박",
    "icon": "kw169.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "한 턴 동안 속도가 수치만큼 감소"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "표시"
   },
@@ -3293,10 +3295,12 @@
    "name": "신속",
    "icon": "kw187.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "한 턴 동안 속도가 수치만큼 증가"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "범용",
    "calc_group": "표시"
   },
