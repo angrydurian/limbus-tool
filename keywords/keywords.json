@@ -5217,10 +5217,13 @@
    "name": "진동",
    "icon": "kw296.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "진동 폭발 스킬로 피격 시, 효과 위력만큼 흐트러짐 손상",
+    "턴 종료 후 횟수 1 감소"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "기본"
   },
   {
