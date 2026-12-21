@@ -94,17 +94,6 @@
    "category": "고유"
   },
   {
-   "name": "E.G.O 자원 획득 효율 증가",
-   "icon": "kw004.png",
-   "aliases": [],
-   "desc": [],
-   "support": [],
-   "source": null,
-   "checked": false,
-   "category": "범용",
-   "calc_group": "표시"
-  },
-  {
    "name": "E.G.O 자원 획득량+",
    "icon": "kw005.png",
    "aliases": [
