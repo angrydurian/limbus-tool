@@ -23,12 +23,12 @@
 ## 깃허브 올리는 법 (2026-11-14 요청, 2026-11-21 두 갈래로 바꿈)
 - **데이터는 main에 바로**: `gifts/`, `keywords/`, `data/`(인격·E.G.O·추천 덱 `data/db/` 포함) 아래 파일(데이터 json, 아이콘, 생성된 md, 데이터 넣는 도구 `parse_gifts.py`·`add_icon.py`·`make_md.py`)은 새로 넣든 고치든 main에 바로 커밋·푸시한다. PR을 만들지 않는다.
   - json을 고치면 `gifts.md` 같은 생성 파일도 같이 다시 만들어 올린다. 사용자가 깃허브 웹에서 json을 직접 고쳤다고 하면 md만 다시 만든다.
-- **사이트·문서는 PR로**: `limbus-tool.html`, `docs/`, `CLAUDE.md`, `README.md`는 다음 작업 브랜치(지금은 `v0.16`)에 커밋하고 그 브랜치의 PR 하나에 모은다.
+- **사이트·문서는 PR로**: `limbus-tool.html`, `docs/`, `CLAUDE.md`, `README.md`는 다음 작업 브랜치(지금은 `v0.17`)에 커밋하고 그 브랜치의 PR 하나에 모은다.
   - 버전을 올릴 때(테스트 통과 → 공개 링크 업데이트) 그 PR을 main에 합친다. 버전 브랜치는 데이터 작업 뒤 main을 받아 와(merge) 최신 데이터를 사이트에 넣는다.
-  - 다음 수정부터는 새 버전 브랜치(`v0.16`)와 새 PR을 만든다. PR 설명에는 들어간 수정 목록을 계속 갱신한다.
+  - 다음 수정부터는 새 버전 브랜치(`v0.17`)와 새 PR을 만든다. PR 설명에는 들어간 수정 목록을 계속 갱신한다.
   - 합친(PR이 main에 들어간) 브랜치는 다시 쓰지 않고 다음 번호로 새로 만든다. 버전 표시를 안 올리고 합쳤어도 마찬가지다(2026-12-10: `v0.10`은 버전 v0.9 그대로 합쳤고, 다음은 `v0.11`). 브랜치 번호와 사이트 버전 표시는 달라도 된다.
 - 사이트는 데이터를 파일 안에 넣어 쓰므로, main의 데이터를 고쳐도 공개 사이트에는 다음 버전 때 반영된다.
-- **v0.5부터 인격·E.G.O·추천 덱의 원본은 깃허브 `data/db/`**(identities.json, egos.json, recs.json)이다. 사이트는 이 데이터를 파일 안에 넣어 쓴다(`python3 -I tools/embed_db.py`, 기프트는 `tools/embed_gifts.py`). 시너지는 `data/db/synergies.json`.
+- **v0.5부터 인격·E.G.O·추천 덱의 원본은 깃허브 `data/db/`**(identities.json, egos.json, recs.json)이다. 사이트는 이 데이터를 파일 안에 넣어 쓴다(`python3 -I tools/embed_db.py`, 기프트는 `tools/embed_gifts.py`). 시너지는 `data/db/synergies.json`. 키워드 설명(`keywords/keywords.json`)은 `python3 -I tools/embed_keywords.py`로 넣는다.
   - 딜 계산기(v0.10): 인격을 넣거나 `data/calc/calc_patch.json`을 고치면 `python3 -I tools/skill_calc.py` → `embed_calc.py` → `build_site.py` 순서로 다시 만든다. 자세한 건 `docs/HANDOFF.md` 'v0.10 딜 계산기'. 저장 공간(db)의 identities/egos/recs는 더 읽지 않는다.
   - 사이트 관리자 탭에서 저장하면 그 기기에만 먼저 적용되고 '깃허브 반영 대기'에 모인다. 사용자가 '변경분 복사' JSON을 채팅에 주면 `python3 -I tools/apply_pending.py 파일`로 `data/db/`에 반영해 main에 올리고, 다음 버전 때 사이트에 넣는다.
   - 캡처로 받은 인격·E.G.O JSON도 같은 형식으로 `data/db/`에 넣을 수 있다.
