@@ -6754,10 +6754,13 @@
    "name": "호흡",
    "icon": "kw384.png",
    "aliases": [],
-   "desc": [],
+   "desc": [
+    "적중 시 효과 위력에 비례한 확률로 치명타 피해를 입힘",
+    "턴 종료 시, 치명타 발동 후 횟수 1 감소"
+   ],
    "support": [],
-   "source": null,
-   "checked": false,
+   "source": "사용자 확인 2026-12-21",
+   "checked": true,
    "category": "기본"
   },
   {
