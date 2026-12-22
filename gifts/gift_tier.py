@@ -1,5 +1,5 @@
 """기프트 범용 티어 넣기 (2026-12-22)
-'그 키워드 덱이 아니어도 챙길 만한가'에 대한 사용자 개인 티어(SS/S/A/B/C)를 gifts/gifts.json의 pick_tier에 넣는다.
+'그 키워드 덱이 아니어도 챙길 만한가'에 대한 사용자 개인 티어(SS/S/A/B/C/F)를 gifts/gifts.json의 pick_tier에 넣는다.
 사용 (저장소 맨 위에서): python3 -I gifts/gift_tier.py 티어파일.txt
 티어 파일 한 줄 = '티어: 이름, 이름, ...'  (예: 'S: 가시밭길, 메트로놈')
 - 이름 뒤에 '(메모)'를 붙이면 pick_note에 들어간다. 예: 'A: 메트로놈(속도 덱 아니어도 좋음)'
@@ -11,7 +11,7 @@
 - '관통 -: 이름'이면 그 덱 티어만 지운다."""
 import json, re, sys, difflib, collections
 
-TIERS = ["SS", "S", "A", "B", "C"]
+TIERS = ["SS", "S", "A", "B", "C", "F"]
 P = "gifts/gifts.json"
 raw = open(P, encoding="utf8").read()
 D = json.loads(raw)
@@ -23,7 +23,7 @@ for no, line in enumerate(open(sys.argv[1], encoding="utf8"), 1):
     line = line.strip()
     if not line or line.startswith("#"):
         continue
-    m = re.match(r"^(?:(.+?)\s+)?(SS|[SABC]|-)\s*[:：]\s*(.*)$", line, re.I)
+    m = re.match(r"^(?:(.+?)\s+)?(SS|[SABCF]|-)\s*[:：]\s*(.*)$", line, re.I)
     if not m:
         bad.append(f"{no}줄: '티어: 이름, …' 모양이 아님 → {line[:40]}")
         continue
