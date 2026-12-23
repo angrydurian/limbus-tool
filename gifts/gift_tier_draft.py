@@ -57,8 +57,8 @@ def judge(g):
     deck = {}
     if "only" in kinds:
         r, m = kinds["only"]
-        name = re.sub(r"\s*(소속|인격).*$", "", m.group(1)).strip()
-        deck[name] = None
+        if m.groups():
+            deck[re.sub(r"\s*(소속|인격).*$", "", m.group(1)).strip()] = None
         return r["tier"], ids, deck, None
     if "cap" in kinds:
         return kinds["cap"][0]["tier"], ids, deck, None
