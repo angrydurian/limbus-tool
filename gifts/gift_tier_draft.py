@@ -73,6 +73,9 @@ def judge(g):
         if g.get("keyword"):
             deck[g["keyword"]] = None
         return r["tier"], ids, deck, None
+    ups = [r for r, m in hit.values() if r["kind"] == "up"]
+    if ups and all(r["id"] == "키워드 공급" for r in ups) and "파열 위력만 공급" in hit:
+        return "B", ids, deck, None  # 파열 위력만 주는 공급은 B (장미 면류관)
     best = [r for r, m in hit.values() if r["kind"] in ("up", "mid")]
     if best:
         tier = min((r["tier"] for r in best), key=ORDER.index)
