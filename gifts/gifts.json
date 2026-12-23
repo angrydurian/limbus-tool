@@ -27,7 +27,14 @@
    "icon": "g079.png",
    "role": [
     "상태이상 부여"
-   ]
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존"
+   ],
+   "deck_tier_draft": {
+    "침잠": "A"
+   }
   },
   {
    "name": "거미줄",
@@ -56,6 +63,10 @@
    "icon": "g272.png",
    "role": [
     "피해 증가"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
