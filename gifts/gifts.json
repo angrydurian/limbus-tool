@@ -31,10 +31,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "침잠": "A"
-   }
+   ]
   },
   {
    "name": "거미줄",
@@ -102,10 +99,7 @@
    "tier_draft_why": [
     "키워드 스킬 의존",
     "위력 증가"
-   ],
-   "deck_tier_draft": {
-    "침잠": "A"
-   }
+   ]
   },
   {
    "name": "고탄성강 신발",
@@ -133,10 +127,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "관통": "A"
-   }
+   ]
   },
   {
    "name": "귀기 서린 환도",
@@ -261,10 +252,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "진동": "A"
-   }
+   ]
   },
   {
    "name": "끈적거리는 진액",
@@ -289,10 +277,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "관통": "A"
-   }
+   ]
   },
   {
    "name": "내일의 운세",
@@ -352,10 +337,7 @@
    "tier_draft_why": [
     "키워드 스킬 의존",
     "상황 한정"
-   ],
-   "deck_tier_draft": {
-    "침잠": "A"
-   }
+   ]
   },
   {
    "name": "녹빛 겉날개",
@@ -388,10 +370,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "수치 판정: 한 명에게 첫 턴 한 번 호흡 3·횟수 2 — 수치 작음"
-   ],
-   "deck_tier_draft": {
-    "호흡": "B"
-   }
+   ]
   },
   {
    "name": "녹슨 입마개",
@@ -423,10 +402,7 @@
    "tier_draft": "B",
    "tier_draft_why": [
     "수치 판정: 키워드 상관없이 12 이상 피해면 출혈 2 부여 (참격이면 4) — 키워드 공급, 단 Ⅰ등급 수치"
-   ],
-   "deck_tier_draft": {
-    "출혈": "A"
-   }
+   ]
   },
   {
    "name": "늘어붙은 쇠말뚝",
@@ -485,10 +461,7 @@
    "tier_draft_why": [
     "키워드 스킬 의존",
     "키워드 공급"
-   ],
-   "deck_tier_draft": {
-    "진동": "A"
-   }
+   ]
   },
   {
    "name": "닳고 닳은 숫돌",
@@ -516,10 +489,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "참격": "A"
-   }
+   ]
   },
   {
    "name": "덧붙인 반창고",
@@ -543,12 +513,11 @@
    "role": [
     "생존·회복"
    ],
-   "tier_draft": "C",
-   "tier_draft_why": [
-    "수치 판정: 출혈 아군 1명 최대 체력 5% 회복 — 수치 작음"
-   ],
-   "deck_tier_draft": {
-    "출혈": "B"
+   "pick_tier": "A",
+   "deck_tier": {
+    "혈귀": {
+     "t": "S"
+    }
    }
   },
   {
@@ -581,10 +550,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "수치 판정: 호흡 높은 아군 1~2명 신속 1 — 수치 작음"
-   ],
-   "deck_tier_draft": {
-    "호흡": "B"
-   }
+   ]
   },
   {
    "name": "도착증",
@@ -645,10 +611,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ],
-   "deck_tier_draft": {
-    "타격": "A"
-   }
+   ]
   },
   {
    "name": "머리 없는 초상화",
@@ -680,10 +643,7 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "수치 판정: 정신력 0 미만 적에게만 침잠 2 — 조건 대비 수치 작음"
-   ],
-   "deck_tier_draft": {
-    "침잠": "B"
-   }
+   ]
   },
   {
    "name": "목공용 대못",

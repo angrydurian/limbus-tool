@@ -7,7 +7,7 @@ gifts/tier_rules.json 규칙으로, 사용자가 아직 티어(pick_tier)를 정
   python3 -I gifts/gift_tier_draft.py --n 10       개수 바꾸기
   python3 -I gifts/gift_tier_draft.py --hold 이름   애매한 기프트를 보류(tier_draft='?')해서 건너뜀
   python3 -I gifts/gift_tier_draft.py --reset      초안을 모두 지움 (규칙을 크게 바꿨을 때)
-넣는 칸: tier_draft(초안 티어), tier_draft_why(맞은 규칙), deck_tier_draft({덱: 티어}). 사용자 티어(pick_tier·deck_tier)는 건드리지 않는다.
+넣는 칸: tier_draft(초안 티어), tier_draft_why(맞은 규칙). 덱별 티어 초안은 매기지 않는다(사용자만). 사용자 티어(pick_tier·deck_tier)는 건드리지 않는다.
 판단 순서: judged(Claude 수치 판정) → 저주·변하는 기프트 → '예외', 코스트·상점 비용 → '크레딧' (티어 대신) / 소속 전용 → F / 처치·랜덤 → C (위력 증가가 있어도) / 키워드 스킬 의존 → C, 그 키워드 덱 A (위력 증가가 있어도. 키워드 공급만 더 있으면 B) /
            위력 증가·키워드 공급·부활 → A / 상황 한정 → B / 그 외 기본 C. 초안은 max(A)보다 높게 매기지 않는다."""
 import json, re, sys, collections
@@ -58,7 +58,7 @@ def judge(g):
     if "only" in kinds:
         r, m = kinds["only"]
         name = re.sub(r"\s*(소속|인격).*$", "", m.group(1)).strip()
-        deck[name] = r["deck_tier"]
+        deck[name] = None
         return r["tier"], ids, deck, None
     if "cap" in kinds:
         return kinds["cap"][0]["tier"], ids, deck, None
@@ -66,12 +66,12 @@ def judge(g):
         ups = [r for r, m in hit.values() if r["kind"] == "up"]
         if ups and all(r["id"] == "키워드 공급" for r in ups):
             if g.get("keyword"):
-                deck[g["keyword"]] = kinds["keyword"][0]["deck_tier"]
+                deck[g["keyword"]] = kinds["keyword"][0].get("deck_tier")
             return "B", ids, deck, None  # 키워드 스킬이 있어야 하지만 키워드를 더 줌 (극독성 외피)
         # 키워드 스킬 의존 + 위력 증가 등 → 범용 C, 그 키워드 덱 A (사용자 결정 2026-12-23, 고목 함정)
         r = kinds["keyword"][0]
         if g.get("keyword"):
-            deck[g["keyword"]] = r["deck_tier"]
+            deck[g["keyword"]] = None
         return r["tier"], ids, deck, None
     best = [r for r, m in hit.values() if r["kind"] in ("up", "mid")]
     if best:
@@ -128,10 +128,7 @@ for g in todo[:N]:
         stop = (g, ids, amb)
         break
     g["tier_draft"], g["tier_draft_why"] = tier, ids or ["기본"]
-    if deck:
-        g["deck_tier_draft"] = deck
-    else:
-        g.pop("deck_tier_draft", None)
+    g.pop("deck_tier_draft", None)  # 덱별 티어 초안은 매기지 않음 (사용자 결정 2026-12-23)
     done.append(g)
     use.update(ids or ["기본"])
 save()
