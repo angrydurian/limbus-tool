@@ -79,6 +79,8 @@ def judge(g):
     best = [r for r, m in hit.values() if r["kind"] in ("up", "mid")]
     if best:
         tier = min((r["tier"] for r in best), key=ORDER.index)
+    elif g.get("source") == "한정" and "limited_low" in CFG:
+        return CFG["limited_low"]["tier"], ["테마팩 전용 + 효율 낮음"], deck, None
     else:
         tier = CFG["base"]
     if ORDER.index(tier) < ORDER.index(CFG["max"]):
