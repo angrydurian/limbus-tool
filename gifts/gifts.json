@@ -1032,9 +1032,8 @@
    "role": [
     "피해 증가"
    ],
-   "tier_draft": "C",
+   "tier_draft": "A",
    "tier_draft_why": [
-    "키워드 스킬 의존",
     "피해량 증가 키워드"
    ]
   },
@@ -1254,9 +1253,8 @@
    "role": [
     "합·위력"
    ],
-   "tier_draft": "C",
+   "tier_draft": "A",
    "tier_draft_why": [
-    "키워드 스킬 의존",
     "위력 증가"
    ]
   },
@@ -1315,6 +1313,10 @@
    "icon": "g067.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "A",
+   "tier_draft_why": [
+    "키워드 공급"
    ]
   },
   {
@@ -1343,6 +1345,10 @@
    "icon": "g099.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "B",
+   "tier_draft_why": [
+    "수치 판정: 매 턴 아군 하나에게 호흡 2 — 키워드 없이 공급, 수치 작음"
    ]
   },
   {
@@ -1368,6 +1374,10 @@
    "icon": "g003.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
@@ -1396,6 +1406,10 @@
    "icon": "g209.png",
    "role": [
     "피해 증가"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
@@ -1424,6 +1438,10 @@
    "icon": "g125.png",
    "role": [
     "생존·회복"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "수치 판정: 공격 스킬로 충전을 '소모'해야 회복 — 충전 스킬 인격이 필요"
    ]
   },
   {
@@ -1445,6 +1463,10 @@
    "icon": "g196.png",
    "role": [
     "자원·경제"
+   ],
+   "tier_draft": "B",
+   "tier_draft_why": [
+    "수치 판정: 매 턴 E.G.O 자원 3 — 키워드 상관없음, E.G.O를 쓰는 편성에서 쓸 만함"
    ]
   },
   {
@@ -1469,6 +1491,10 @@
    "role": [
     "피해 증가",
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존"
    ]
   },
   {
@@ -1494,6 +1520,10 @@
    "icon": "g047.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "A",
+   "tier_draft_why": [
+    "수치 판정: 탐식 스킬 적중 또는 진동 부여 때마다 적 전체 진동 4 — 키워드 공급, 발동 잦음"
    ]
   },
   {
@@ -1522,6 +1552,10 @@
    "icon": "g107.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
@@ -1544,6 +1578,10 @@
    "icon": "g089.png",
    "role": [
     "생존·회복"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
