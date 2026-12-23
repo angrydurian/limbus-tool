@@ -730,10 +730,7 @@
    "role": [
     "생존·회복"
    ],
-   "tier_draft": "A",
-   "tier_draft_why": [
-    "회복"
-   ]
+   "pick_tier": "S"
   },
   {
    "name": "민무늬 코등이",
@@ -1002,6 +999,10 @@
    "role": [
     "피해 증가",
     "생존·회복"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
@@ -1030,6 +1031,11 @@
    "icon": "g129.png",
    "role": [
     "피해 증가"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존",
+    "피해량 증가 키워드"
    ]
   },
   {
@@ -1058,6 +1064,10 @@
    "icon": "g133.png",
    "role": [
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존"
    ]
   },
   {
@@ -1084,6 +1094,10 @@
    "icon": "g028.png",
    "role": [
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
@@ -1112,6 +1126,11 @@
    "icon": "g166.png",
    "role": [
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존",
+    "위력 증가"
    ]
   },
   {
@@ -1139,6 +1158,10 @@
     "피해 증가",
     "상태이상 부여",
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존"
    ]
   },
   {
@@ -1168,6 +1191,10 @@
    "role": [
     "피해 증가",
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존"
    ]
   },
   {
@@ -1193,6 +1220,11 @@
    "icon": "g009.png",
    "role": [
     "상태이상 부여"
+   ],
+   "tier_draft": "B",
+   "tier_draft_why": [
+    "키워드 스킬 의존",
+    "키워드 공급"
    ]
   },
   {
@@ -1221,6 +1253,11 @@
    "icon": "g127.png",
    "role": [
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "키워드 스킬 의존",
+    "위력 증가"
    ]
   },
   {
@@ -1246,6 +1283,10 @@
    "icon": "g336.png",
    "role": [
     "합·위력"
+   ],
+   "tier_draft": "C",
+   "tier_draft_why": [
+    "기본"
    ]
   },
   {
