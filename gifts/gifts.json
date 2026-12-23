@@ -1810,7 +1810,12 @@
    "tier_draft": "C",
    "tier_draft_why": [
     "키워드 스킬 의존"
-   ]
+   ],
+   "deck_tier": {
+    "N사": {
+     "t": "S"
+    }
+   }
   },
   {
    "name": "W사 보급 모자",
