@@ -8,7 +8,7 @@ gifts/tier_rules.json 규칙으로, 사용자가 아직 티어(pick_tier)를 정
   python3 -I gifts/gift_tier_draft.py --hold 이름   애매한 기프트를 보류(tier_draft='?')해서 건너뜀
   python3 -I gifts/gift_tier_draft.py --reset      초안을 모두 지움 (규칙을 크게 바꿨을 때)
 넣는 칸: tier_draft(초안 티어), tier_draft_why(맞은 규칙), deck_tier_draft({덱: 티어}). 사용자 티어(pick_tier·deck_tier)는 건드리지 않는다.
-판단 순서: 소속 전용 → F / 처치·랜덤 → C (위력 증가가 있어도) / 키워드 스킬 의존 → C, 그 키워드 덱 A (위력 증가가 있어도. 키워드 공급만 더 있으면 B) /
+판단 순서: 저주·변하는 기프트 → '예외', 코스트·상점 비용 → '크레딧' (티어 대신) / 소속 전용 → F / 처치·랜덤 → C (위력 증가가 있어도) / 키워드 스킬 의존 → C, 그 키워드 덱 A (위력 증가가 있어도. 키워드 공급만 더 있으면 B) /
            위력 증가·키워드 공급·부활 → A / 상황 한정 → B / 그 외 기본 C. 초안은 max(A)보다 높게 매기지 않는다."""
 import json, re, sys, collections
 
@@ -46,9 +46,11 @@ def judge(g):
                 hit[r["id"]] = (r, m)
                 break
     kinds = {r["kind"]: (r, m) for r, m in hit.values()}
-    if "ask" in kinds:  # 아직 사용자 규칙이 없는 종류 → 멈추고 물어봄
+    if "label" in kinds:  # 티어 대신 이름표: 예외(저주·변하는 기프트), 크레딧
+        return kinds["label"][0]["tier"], list(hit), {}, None
+    if "ask" in kinds and "keyword" not in kinds and "only" not in kinds:  # 아직 사용자 규칙이 없는 종류 → 멈추고 물어봄
         return None, list(hit), {}, f"'{kinds['ask'][0]['id']}' — {kinds['ask'][0]['why']}"
-    ids = list(hit)
+    ids = [i for i in hit if hit[i][0]["kind"] != "ask"]
     deck = {}
     if "only" in kinds:
         r, m = kinds["only"]
